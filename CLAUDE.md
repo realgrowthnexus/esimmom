@@ -85,7 +85,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 ## Current status
 v1 merged to `main` (PR #1). Preview live on Hostinger (see Stack) with mock provider, mock payments and the local JSON store. Runs end to end with mock data:
 search → destination page → plan → checkout → test payment → QR on screen + email (outbox) → My eSIMs → admin.
-~160 indexable pages (68 destination pages, ~80 guides, static pages). No real provider, Stripe, Supabase or Resend keys yet. Supabase: Touseef is creating a new free org for eSIM Mom (old org 'Realxxx' is at the 2-project free limit).
+~160 indexable pages (68 destination pages, ~80 guides, static pages). No real provider, Stripe, Supabase or Resend keys yet. Supabase: project `esimmom` (London, eu-west-2, free plan) created 2026-12-11 in the org Touseef connected; `supabase/migrations/20261211000000_init.sql` applied (RLS on, no policies: server-only access by design, the advisor's "RLS enabled, no policy" notice is expected). The app switches to it once `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set on Hostinger (Touseef adds the key; Claude cannot read it).
 
 ## Next steps
 1. Follow `HANDOFF.md`.
@@ -104,6 +104,7 @@ search → destination page → plan → checkout → test payment → QR on scr
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
+- 2026-12-11: Supabase project created and schema applied.
 - 2026-12-11: branded hero: gradients replaced by solid plum + dotted world map + London flight routes; solid promo slides with SIM motif.
 - 2026-12-11: made the site feel alive (yesim.app): living hero backdrop, destinations marquee, promo carousel, animated phone screens, hover lifts, support bubble.
 - 2026-12-11: layout rework after Touseef's feedback (too many images): yesim.app-style panels, tabs, flag rows, feature grid, phone-screen steps, plan picker; photos cut to two per page at most.
