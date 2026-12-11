@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FormSkeleton } from "@/components/Skeletons";
 import { getCurrentCustomer } from "@/lib/auth/session";
 import { getDestination } from "@/lib/catalog/destinations";
 import { isStripeEnabled } from "@/lib/config";
@@ -57,7 +58,7 @@ export default function CheckoutPage({ params }: PageProps<"/checkout/[planId]">
   return (
     <div className="container-page max-w-5xl py-10">
       <h1 className="mb-6 text-3xl font-extrabold text-plum-900">Checkout</h1>
-      <Suspense fallback={<div className="card h-96 animate-pulse" aria-label="Loading checkout" />}>
+      <Suspense fallback={<FormSkeleton label="Loading checkout" />}>
         <Checkout params={params} />
       </Suspense>
     </div>

@@ -11,7 +11,7 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-xl backdrop-saturate-150">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:p-2">
         Skip to content
       </a>
@@ -19,7 +19,7 @@ export function SiteHeader() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-semibold text-plum-900 md:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-mint-700">
+            <Link key={n.href} href={n.href} className="link-underline transition-colors hover:text-plum-600">
               {n.label}
             </Link>
           ))}
@@ -32,7 +32,7 @@ export function SiteHeader() {
             <summary className="btn-ghost list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden" aria-label="Open menu">
               Menu
             </summary>
-            <nav aria-label="Mobile" className="card absolute right-0 mt-2 flex w-56 flex-col p-2 shadow-lg">
+            <nav aria-label="Mobile" className="card pop-in absolute right-0 mt-2 flex w-56 flex-col p-2 shadow-lg">
               {NAV.map((n) => (
                 <Link key={n.href} href={n.href} className="rounded-lg px-3 py-3 font-semibold text-plum-900 hover:bg-plum-50">
                   {n.label}

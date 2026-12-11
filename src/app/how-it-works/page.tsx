@@ -1,3 +1,4 @@
+import { SECTION_PHOTOS } from "@/lib/catalog/photos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/InfoPage";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <InfoPage title="How it works" path="/how-it-works" intro="No app, no plastic SIM, no shop at the airport. Here is everything that happens, step by step.">
+    <InfoPage photo={SECTION_PHOTOS.arrival} title="How it works" path="/how-it-works" intro="No app, no plastic SIM, no shop at the airport. Here is everything that happens, step by step.">
       <h2>1. Choose your destination and plan</h2>
       <p>Search your country (or a region like Europe if you are visiting several). Each plan shows the data, the number of days, the network and the price in pounds. Not sure how much data? Around 1 GB a day covers maps, messaging and browsing.</p>
       <h2>2. Pay securely</h2>

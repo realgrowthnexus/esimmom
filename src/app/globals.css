@@ -18,7 +18,16 @@
   --color-line: #e6e0f2;
   --color-ink: #1d1530;
   --color-muted: #5b5270;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-sand: #fbf7ef;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+
+  /* Motion tokens: short for feedback, longer for arrival. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-quick: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 700ms;
 }
 
 html {
@@ -41,23 +50,182 @@ body {
   border-radius: 4px;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Photos: dominant colour + shimmer until loaded, then fade in ---------- */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+  transition: opacity var(--duration-base) ease;
+  pointer-events: none;
+}
+.photo-frame[data-loaded]::after {
+  opacity: 0;
+  animation: none;
+}
+.photo-img {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-soft),
+    transform 1.2s var(--ease-out-soft);
+}
+.photo-frame[data-loaded] .photo-img {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Without JavaScript, never hide the photo. */
+@media (scripting: none) {
+  .photo-img {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* ---------- Skeletons (loading.tsx and Suspense fallbacks) ---------- */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: var(--color-plum-100);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+/* ---------- Scroll reveal: pure CSS, scroll-driven where supported; content is always visible otherwise ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Hero load sequence (the one orchestrated motion moment) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 900ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+  }
+  .ticket-in {
+    animation: ticket-in 1100ms var(--ease-out-soft) 450ms both;
+  }
+  .ticket-qr rect {
+    animation: qr-pop 420ms var(--ease-out-soft) both;
+    animation-delay: calc(1100ms + var(--d, 0) * 1ms);
+  }
+  .ticket-stamp {
+    animation: stamp 520ms var(--ease-out-soft) 1900ms both;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    translate: 40px 30px;
+    rotate: 9deg;
+  }
+}
+@keyframes qr-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+/* ---------- View transitions between pages ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-bold transition-colors duration-150 disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-[background-color,border-color,color,box-shadow,translate] duration-200 ease-out active:translate-y-px disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-mint-500 text-plum-950 hover:bg-mint-300;
+  @apply btn bg-mint-500 text-plum-950 shadow-[0_6px_20px_-8px_rgb(24_184_154/0.8)] hover:-translate-y-0.5 hover:bg-mint-300 hover:shadow-[0_10px_28px_-10px_rgb(24_184_154/0.9)];
 }
 @utility btn-plum {
-  @apply btn bg-plum-700 text-white hover:bg-plum-800;
+  @apply btn bg-plum-700 text-white hover:-translate-y-0.5 hover:bg-plum-800 hover:shadow-[0_10px_28px_-12px_rgb(63_42_120/0.8)];
 }
 @utility btn-ghost {
   @apply btn border border-line bg-white text-plum-700 hover:border-plum-600;
 }
 @utility card {
-  @apply rounded-xl border border-line bg-white;
+  @apply rounded-2xl border border-line bg-white;
 }
 @utility input {
   @apply w-full rounded-lg border border-line bg-white px-3 py-3 text-base text-ink placeholder:text-muted/70 focus:border-plum-600 focus:outline-none;
@@ -67,7 +235,7 @@ body {
 }
 @utility prose-page {
   & h2 {
-    @apply mt-10 mb-3 text-2xl font-bold text-plum-900;
+    @apply mt-10 mb-3 text-2xl font-bold text-plum-900 sm:text-[1.75rem];
   }
   & h3 {
     @apply mt-6 mb-2 text-lg font-bold text-plum-900;
@@ -87,5 +255,51 @@ body {
   }
   & a {
     @apply font-semibold text-plum-700 underline underline-offset-2;
+  }
+}
+
+/* Small overlays (search results, menus) open with a short scale-in. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in var(--duration-base) var(--ease-out-soft) both;
+    transform-origin: top center;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.98;
+  }
+}
+
+/* Animated underline for text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* FAQ answers expand smoothly where the browser can animate to auto height. */
+:root {
+  interpolate-size: allow-keywords;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--duration-base) var(--ease-out-soft),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
   }
 }

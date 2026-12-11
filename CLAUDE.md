@@ -51,6 +51,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 ## Structure
 - `docs/esim-providers.md` — provider comparison (2026-12-10).
 - `src/lib/catalog/destinations.ts` — **all countries + regions** (slug, ISO, networks, price level). Add a destination here and its page, guide, sitemap entry and mock plans appear.
+- `src/lib/catalog/photos.ts` — Unsplash stock photos per destination + section photos (hotlinked from images.unsplash.com, credited with `PhotoCredit`). Destinations without a photo show a blurred-flag tile.
 - `src/lib/catalog/content.ts` — template copy: destination intro/FAQ, guides (general + "best eSIM for X" + "Does my UK phone work in X").
 - `src/lib/providers/` — `types.ts` (`EsimProvider` interface), `mock.ts`, `esimaccess.ts` (unverified), `esimhub.ts` (stub), `index.ts` (registry; `ESIM_PROVIDER` picks the catalogue).
 - `src/lib/pricing.ts` — wholesale USD → retail GBP (`PRICING_*` env), `getRetailPlans` cached 1h with `"use cache"`.
@@ -58,6 +59,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - `src/lib/db/` — `Store` interface, `local.ts` (JSON), `supabase.ts`; schema in `supabase/migrations/`.
 - `src/lib/auth/` — password hashing, session cookie, `isAdmin` (`ADMIN_EMAILS`).
 - `src/app/` — routes: `/`, `/esim`, `/esim/[slug]`, `/guides`, `/guides/[slug]`, info + legal pages, `/checkout/[planId]`, `/checkout/mock/[orderId]`, `/checkout/success`, `/order/[id]?t=`, `/account` (+login/signup), `/admin`, `/api/stripe/webhook`, `sitemap.ts`, `robots.ts`.
+- `src/components/Photo.tsx` (client: fade-in + shimmer until loaded), `DestinationTile.tsx` (photo card), `HeroTicket.tsx` (boarding-pass hero), `Skeletons.tsx` (loading placeholders, also used by `loading.tsx` files).
 - `src/proxy.ts` — returns a real 404 for unknown `/esim/*` and `/guides/*` slugs.
 - `.env.example` — every env variable, all optional for local dev.
 
@@ -67,6 +69,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - Pages that read cookies/params at request time wrap that part in `<Suspense>` (Cache Components rule).
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).
 - Tailwind v4: shared classes (`btn-primary`, `card`, `input`, `prose-page`…) are `@utility` blocks in `globals.css`, not `@layer components`.
+- Design: display font Bricolage Grotesque, body Instrument Sans (`layout.tsx`). Motion tokens in `globals.css`; one orchestrated hero load (`hero-in`, `ticket-in`), CSS scroll-driven `reveal`, React `<ViewTransition>` morph from destination tile to destination banner (`dest-${slug}`). Every animation respects `prefers-reduced-motion`.
 - UI copy: British English, verb-first buttons, errors say how to fix.
 
 ## Key decisions
@@ -101,6 +104,7 @@ search → destination page → plan → checkout → test payment → QR on scr
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
+- 2026-12-11: UI upgrade: Unsplash photography, new type, photo tiles, boarding-pass hero, scroll reveal, view transitions, skeletons.
 - 2026-12-11: brain and handoff created from the client WhatsApp history and research.
 - 2026-12-11: stack + theme agreed; first full build (catalogue, provider layer, checkout, QR delivery, account, admin, SEO pages); E2E verified with Playwright; PR opened.
 - 2026-12-11: v1 merged; Vercel blocked (402), deployed preview to Hostinger via archive upload; added SITE_NOINDEX for previews.

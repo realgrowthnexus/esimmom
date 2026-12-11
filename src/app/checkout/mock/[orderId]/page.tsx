@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CardSkeleton } from "@/components/Skeletons";
 import { mockPayAction } from "@/app/actions/checkout";
 import { store } from "@/lib/db";
 import { formatGbp } from "@/lib/money";
@@ -30,7 +31,7 @@ async function MockPay({ params, searchParams }: PageProps<"/checkout/mock/[orde
 export default function Page(props: PageProps<"/checkout/mock/[orderId]">) {
   return (
     <div className="container-page max-w-md py-12">
-      <Suspense fallback={<div className="card h-64 animate-pulse" />}>
+      <Suspense fallback={<CardSkeleton label="Loading payment" />}>
         <MockPay {...props} />
       </Suspense>
     </div>

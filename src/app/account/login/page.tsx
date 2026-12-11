@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FormSkeleton } from "@/components/Skeletons";
 import { logIn } from "@/app/actions/auth";
 import { AuthForm } from "@/components/AuthForm";
 
@@ -15,7 +16,7 @@ export default function Page({ searchParams }: PageProps<"/account/login">) {
     <div className="container-page max-w-md py-12">
       <h1 className="mb-2 text-3xl font-extrabold text-plum-900">Log in to see your eSIMs</h1>
       <p className="mb-6 text-muted">Your QR codes and order history, all in one place. Use the email you paid with and we&apos;ll show past orders too.</p>
-      <Suspense fallback={<div className="card h-80 animate-pulse" />}>
+      <Suspense fallback={<FormSkeleton />}>
         <Form searchParams={searchParams} />
       </Suspense>
     </div>

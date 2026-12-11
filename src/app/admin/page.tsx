@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { CardSkeleton } from "@/components/Skeletons";
 import { resendEmailAction, retryOrderAction } from "@/app/actions/admin";
 import { getCurrentCustomer, isAdmin } from "@/lib/auth/session";
 import { config, isResendEnabled, isStripeEnabled, isSupabaseEnabled } from "@/lib/config";
@@ -158,7 +159,7 @@ async function Admin() {
 export default function AdminPage() {
   return (
     <div className="container-page py-10">
-      <Suspense fallback={<div className="card h-96 animate-pulse" aria-label="Loading admin" />}>
+      <Suspense fallback={<CardSkeleton lines={8} label="Loading admin" />}>
         <Admin />
       </Suspense>
     </div>

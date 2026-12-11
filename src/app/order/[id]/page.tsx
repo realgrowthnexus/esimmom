@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { OrderSkeleton } from "@/components/Skeletons";
 import { getCurrentCustomer, isAdmin } from "@/lib/auth/session";
 import { getDestination } from "@/lib/catalog/destinations";
 import { store } from "@/lib/db";
@@ -97,7 +98,7 @@ async function OrderView({ params, searchParams }: PageProps<"/order/[id]">) {
 export default function OrderPage(props: PageProps<"/order/[id]">) {
   return (
     <div className="container-page max-w-5xl py-10">
-      <Suspense fallback={<div className="card h-96 animate-pulse" aria-label="Loading your eSIM" />}>
+      <Suspense fallback={<OrderSkeleton />}>
         <OrderView {...props} />
       </Suspense>
     </div>

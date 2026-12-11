@@ -1,3 +1,4 @@
+import { SECTION_PHOTOS } from "@/lib/catalog/photos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/InfoPage";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <InfoPage title="Contact us" path="/contact" intro="Need help installing your eSIM or have a question before you buy? We're happy to help.">
+    <InfoPage photo={SECTION_PHOTOS.airport} title="Contact us" path="/contact" intro="Need help installing your eSIM or have a question before you buy? We're happy to help.">
       <div className="not-prose grid gap-4 sm:grid-cols-2">
         <a href={`mailto:${SUPPORT_EMAIL}`} className="card block p-6 hover:border-plum-600">
           <p className="text-sm font-semibold text-muted">Email</p>

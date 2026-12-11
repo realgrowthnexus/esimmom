@@ -34,7 +34,7 @@ export function DestinationSearch({ items, size = "lg" }: { items: SearchItem[];
       }}
     >
       <label htmlFor={`${listId}-input`} className="sr-only">Where are you travelling?</label>
-      <div className="flex gap-2 rounded-xl bg-white p-2 shadow-lg ring-1 ring-black/5">
+      <div className="flex gap-2 rounded-full bg-white p-2 pl-4 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] ring-1 ring-black/5 transition-shadow focus-within:ring-4 focus-within:ring-mint-500/40">
         <input
           id={`${listId}-input`}
           type="search"
@@ -59,14 +59,14 @@ export function DestinationSearch({ items, size = "lg" }: { items: SearchItem[];
         <button type="submit" className="btn-primary">Find eSIM</button>
       </div>
       {results.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-line bg-white text-left shadow-xl">
+        <ul id={listId} role="listbox" className="pop-in absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-line bg-white text-left shadow-xl">
           {results.map((r, i) => (
             <li
               key={r.slug}
               id={`${listId}-${r.slug}`}
               role="option"
               aria-selected={i === active}
-              className={`flex cursor-pointer items-center gap-3 px-4 py-3 text-ink ${i === active ? "bg-plum-50" : ""}`}
+              className={`flex cursor-pointer items-center gap-3 px-4 py-3 text-ink transition-colors duration-150 ${i === active ? "bg-plum-50" : ""}`}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => { e.preventDefault(); go(r.slug); }}
             >
