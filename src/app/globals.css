@@ -14,11 +14,20 @@
   --color-mint-500: #18b89a;
   --color-mint-300: #5ee6c9;
   --color-mint-50: #e6f8f3;
-  --color-canvas: #f8f6fc;
+  --color-canvas: #f4f2f8;
   --color-line: #e6e0f2;
   --color-ink: #1d1530;
   --color-muted: #5b5270;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-sand: #fbf7ef;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+
+  /* Motion tokens: short for feedback, longer for arrival. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-quick: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 700ms;
 }
 
 html {
@@ -41,23 +50,214 @@ body {
   border-radius: 4px;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Photos: dominant colour + shimmer until loaded, then fade in ---------- */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+  transition: opacity var(--duration-base) ease;
+  pointer-events: none;
+}
+.photo-frame[data-loaded]::after {
+  opacity: 0;
+  animation: none;
+}
+.photo-img {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-soft),
+    transform 1.2s var(--ease-out-soft);
+}
+.photo-frame[data-loaded] .photo-img {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Without JavaScript, never hide the photo. */
+@media (scripting: none) {
+  .photo-img {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* ---------- Skeletons (loading.tsx and Suspense fallbacks) ---------- */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: var(--color-plum-100);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+/* ---------- Living hero backdrop ---------- */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.75;
+}
+.hero-blob-a { width: 55%; height: 80%; left: -10%; top: -25%; }
+.hero-blob-b { width: 50%; height: 85%; right: -12%; top: -20%; }
+.hero-blob-c { width: 40%; height: 60%; left: 30%; bottom: -35%; opacity: 0.6; }
+.hero-blob-d { width: 30%; height: 50%; right: 15%; bottom: -25%; opacity: 0.45; }
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-blob-a { animation: drift-a 19s ease-in-out infinite alternate; }
+  .hero-blob-b { animation: drift-b 23s ease-in-out infinite alternate; }
+  .hero-blob-c { animation: drift-c 17s ease-in-out infinite alternate; }
+  .hero-blob-d { animation: drift-a 27s ease-in-out infinite alternate-reverse; }
+}
+@keyframes drift-a { to { translate: 18% 14%; scale: 1.15; } }
+@keyframes drift-b { to { translate: -16% 18%; scale: 0.9; } }
+@keyframes drift-c { to { translate: -22% -18%; scale: 1.2; } }
+
+/* ---------- Marquee (destinations strip): pauses on hover/focus, becomes a scroll row without motion ---------- */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track { animation: marquee 50s linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+}
+@keyframes marquee { to { translate: -50% 0; } }
+
+/* ---------- Small loops inside the illustrated phone screens ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mock-pick { animation: mock-pick 7.5s steps(1) infinite; }
+  .mock-pick-1 { animation-delay: -5s; }
+  .mock-pick-2 { animation-delay: -2.5s; }
+  .mock-scan { animation: mock-scan 2.4s var(--ease-in-out-soft) infinite alternate; }
+  .mock-pulse { animation: mock-pulse 1.8s ease-out infinite; }
+  .float-slow { animation: float-slow 6s ease-in-out infinite alternate; }
+  .float-slow-2 { animation-delay: -2s; }
+  .float-slow-3 { animation-delay: -4s; }
+  .mock-fill { animation: mock-fill 6s var(--ease-in-out-soft) infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mock-pick-1 { background-color: var(--color-mint-50); box-shadow: 0 0 0 2px var(--color-mint-500); }
+}
+@keyframes mock-pick {
+  0%, 33.33% { background-color: var(--color-mint-50); box-shadow: 0 0 0 2px var(--color-mint-500); }
+  33.34%, 100% { background-color: var(--color-canvas); box-shadow: none; }
+}
+@keyframes mock-scan { from { top: 6%; } to { top: 88%; } }
+@keyframes mock-pulse { 0% { box-shadow: 0 0 0 0 rgb(24 184 154 / 0.6); } 100% { box-shadow: 0 0 0 8px rgb(24 184 154 / 0); } }
+@keyframes float-slow { to { translate: 0 -8px; } }
+@keyframes mock-fill { from { width: 82%; } to { width: 64%; } }
+
+/* ---------- Gentle reveal for page panels as they scroll in (scroll-driven, CSS only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 32px; scale: 0.985; }
+}
+
+/* ---------- Hero load sequence (the one orchestrated motion moment) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 900ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* ---------- View transitions between pages ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-bold transition-colors duration-150 disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-[background-color,border-color,color,box-shadow,translate] duration-200 ease-out active:translate-y-px disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-mint-500 text-plum-950 hover:bg-mint-300;
+  @apply btn bg-mint-500 text-plum-950 shadow-[0_6px_20px_-8px_rgb(24_184_154/0.8)] hover:-translate-y-0.5 hover:bg-mint-300 hover:shadow-[0_10px_28px_-10px_rgb(24_184_154/0.9)];
 }
 @utility btn-plum {
-  @apply btn bg-plum-700 text-white hover:bg-plum-800;
+  @apply btn bg-plum-700 text-white hover:-translate-y-0.5 hover:bg-plum-800 hover:shadow-[0_10px_28px_-12px_rgb(63_42_120/0.8)];
 }
 @utility btn-ghost {
   @apply btn border border-line bg-white text-plum-700 hover:border-plum-600;
 }
+/* Page sections sit in large white panels on the soft canvas (yesim-style rhythm). */
+@utility panel {
+  @apply rounded-[2rem] bg-white p-5 sm:p-8 lg:p-10;
+}
+/* Light grey tile inside a panel: destination rows, feature boxes, plan options. */
+@utility soft-tile {
+  @apply rounded-2xl bg-canvas;
+}
+/* Hero shell: inset from the screen edge with rounded bottom corners; HeroBackdrop paints inside it. */
+@utility hero-shell {
+  @apply relative isolate mx-2 overflow-clip rounded-b-[2rem] sm:mx-2.5;
+}
 @utility card {
-  @apply rounded-xl border border-line bg-white;
+  @apply rounded-2xl border border-line bg-white;
 }
 @utility input {
   @apply w-full rounded-lg border border-line bg-white px-3 py-3 text-base text-ink placeholder:text-muted/70 focus:border-plum-600 focus:outline-none;
@@ -67,7 +267,7 @@ body {
 }
 @utility prose-page {
   & h2 {
-    @apply mt-10 mb-3 text-2xl font-bold text-plum-900;
+    @apply mt-10 mb-3 text-2xl font-bold text-plum-900 sm:text-[1.75rem];
   }
   & h3 {
     @apply mt-6 mb-2 text-lg font-bold text-plum-900;
@@ -87,5 +287,51 @@ body {
   }
   & a {
     @apply font-semibold text-plum-700 underline underline-offset-2;
+  }
+}
+
+/* Small overlays (search results, menus) open with a short scale-in. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in var(--duration-base) var(--ease-out-soft) both;
+    transform-origin: top center;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.98;
+  }
+}
+
+/* Animated underline for text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* FAQ answers expand smoothly where the browser can animate to auto height. */
+:root {
+  interpolate-size: allow-keywords;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--duration-base) var(--ease-out-soft),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
   }
 }

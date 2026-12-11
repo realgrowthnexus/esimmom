@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/components/Skeletons";
 import { logOut } from "@/app/actions/auth";
 import { getCurrentCustomer, isAdmin } from "@/lib/auth/session";
 import { getDestination } from "@/lib/catalog/destinations";
@@ -70,7 +71,7 @@ async function AccountContent() {
 export default function AccountPage() {
   return (
     <div className="container-page max-w-4xl py-10">
-      <Suspense fallback={<div className="card h-64 animate-pulse" aria-label="Loading your eSIMs" />}>
+      <Suspense fallback={<ListSkeleton label="Loading your eSIMs" />}>
         <AccountContent />
       </Suspense>
     </div>
