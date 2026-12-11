@@ -79,15 +79,15 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
       <div className="hero-shell">
         <HeroBackdrop />
         <div className="container-page pt-6 pb-16">
-          <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }, { name: heading, path: `/esim/${slug}` }]} />
+          <Breadcrumbs light items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }, { name: heading, path: `/esim/${slug}` }]} />
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
             <header className="lg:col-start-1 lg:row-start-1 lg:pt-4">
               <div className="flex items-center gap-4">
-                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 sm:h-16 sm:w-16">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-4 ring-white/15 sm:h-16 sm:w-16">
                   <Flag code={d.iso2} size={96} className="absolute inset-0 h-full w-full rounded-none! ring-0!" />
                 </span>
-                <h1 className="hero-in text-4xl leading-[1.05] font-extrabold tracking-tight text-plum-950 sm:text-5xl">{heading}</h1>
+                <h1 className="hero-in text-4xl leading-[1.05] font-extrabold tracking-tight text-white sm:text-5xl">{heading}</h1>
               </div>
             </header>
 
@@ -108,7 +108,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
             </div>
 
             <div className="lg:col-start-1 lg:row-start-2">
-              <p className="max-w-2xl text-lg leading-8 text-muted">{destinationIntro(d)}</p>
+              <p className="max-w-2xl text-lg leading-8 text-plum-100">{destinationIntro(d)}</p>
               <ul className="mt-6 grid max-w-2xl gap-2.5 sm:grid-cols-2">
                 {[
                   { icon: "qr" as const, t: "QR code in seconds, no app" },
@@ -116,9 +116,9 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
                   { icon: "globe" as const, t: d.kind === "country" ? `Runs on ${d.networks.slice(0, 2).join(" and ")}` : `${d.countries.length} countries on one plan` },
                   { icon: "shield" as const, t: "Starts when you first connect" },
                 ].map((f) => (
-                  <li key={f.t} className="flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-line">
-                    <Icon name={f.icon} className="h-5 w-5 shrink-0 text-plum-700" />
-                    <span className="text-[0.9375rem] font-semibold text-plum-900">{f.t}</span>
+                  <li key={f.t} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15">
+                    <Icon name={f.icon} className="h-5 w-5 shrink-0 text-mint-300" />
+                    <span className="text-[0.9375rem] font-semibold text-white">{f.t}</span>
                   </li>
                 ))}
               </ul>

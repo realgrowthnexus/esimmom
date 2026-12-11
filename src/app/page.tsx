@@ -85,7 +85,7 @@ export default async function Home() {
     },
     {
       id: "sun",
-      tone: "peach",
+      tone: "lilac",
       title: "Egypt, Turkey or Dubai?",
       text: `Local networks in the sun${prices.egypt ? `, from ${formatGbp(prices.egypt)}` : ""}. Keep your UK number for calls.`,
       href: "/esim/egypt",
@@ -115,22 +115,22 @@ export default async function Home() {
 
       {/* Hero: one clear job, finding your destination, on a living brand backdrop. */}
       <section className="hero-shell">
-        <HeroBackdrop />
-        <div className="container-page max-w-3xl pt-12 text-center sm:pt-20">
-          <ul className="hero-in flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-plum-900">
+        <HeroBackdrop routes />
+        <div className="hero-copy container-page max-w-3xl pt-12 text-center sm:pt-20">
+          <ul className="hero-in flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-plum-100">
             {[`${COUNTRIES.length}+ countries`, "QR code in seconds", "UK support"].map((t) => (
               <li key={t} className="inline-flex items-center gap-1.5">
-                <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" className="text-mint-700">
+                <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" className="text-mint-300">
                   <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {t}
               </li>
             ))}
           </ul>
-          <h1 className="hero-in mt-6 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-plum-950 sm:text-7xl" style={{ ["--i" as string]: 1 }}>
+          <h1 className="hero-in mt-6 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-white sm:text-7xl" style={{ ["--i" as string]: 1 }}>
             Mobile data abroad, without the roaming bill
           </h1>
-          <p className="hero-in mx-auto mt-5 max-w-xl text-lg text-plum-900/75" style={{ ["--i" as string]: 2 }}>
+          <p className="hero-in mx-auto mt-5 max-w-xl text-lg text-plum-100" style={{ ["--i" as string]: 2 }}>
             Pay in pounds, scan a QR code, and you&rsquo;re online the moment you land.
           </p>
           <div className="hero-in mx-auto mt-8 max-w-xl text-left" style={{ ["--i" as string]: 3 }}>
@@ -253,6 +253,7 @@ export default async function Home() {
         </section>
 
         <section className="reveal relative isolate overflow-hidden rounded-[2rem] bg-plum-950 px-6 py-12 text-center text-white sm:px-10 sm:py-16">
+          <HeroBackdrop />
           <h2 className="text-3xl font-extrabold sm:text-4xl">Going somewhere soon?</h2>
           <p className="mx-auto mt-3 max-w-lg text-plum-100">Get your eSIM now and install it before you fly. The plan only starts when you land.</p>
           <div className="mx-auto mt-8 max-w-xl text-left">

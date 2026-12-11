@@ -28,10 +28,10 @@ export default async function DestinationsPage() {
         <HeroBackdrop />
         <div className="container-page max-w-3xl pt-6 pb-32 text-center sm:pb-36">
           <div className="text-left">
-            <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }]} />
+            <Breadcrumbs light items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }]} />
           </div>
-          <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-plum-950 sm:text-5xl">Where are you going?</h1>
-          <p className="hero-in mt-4 text-lg text-muted" style={{ ["--i" as string]: 1 }}>
+          <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Where are you going?</h1>
+          <p className="hero-in mt-4 text-lg text-plum-100" style={{ ["--i" as string]: 1 }}>
             eSIMs for {COUNTRIES.length} countries and {REGIONS.length} regional plans, priced in pounds.
           </p>
           <div className="hero-in mx-auto mt-8 max-w-xl text-left" style={{ ["--i" as string]: 2 }}>

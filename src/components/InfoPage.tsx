@@ -9,10 +9,10 @@ export function InfoPage({ title, path, intro, children }: { title: string; path
       <div className="hero-shell">
         <HeroBackdrop />
         <div className="container-page max-w-3xl pt-6 pb-24 sm:pb-28">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-plum-950 sm:text-5xl">{title}</h1>
+          <Breadcrumbs light items={crumbs} />
+          <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{title}</h1>
           {intro && (
-            <p className="hero-in mt-4 text-lg leading-8 text-muted" style={{ ["--i" as string]: 1 }}>
+            <p className="hero-in mt-4 text-lg leading-8 text-plum-100" style={{ ["--i" as string]: 1 }}>
               {intro}
             </p>
           )}
