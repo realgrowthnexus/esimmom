@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 import { COUNTRIES, DESTINATIONS, REGION_LABELS, getDestination, regionsCovering, relatedCountries } from "@/lib/catalog/destinations";
 import { destinationFaq, destinationIntro, guidesForDestination, roamingNote } from "@/lib/catalog/content";
 import { getRetailPlans } from "@/lib/pricing";
@@ -12,11 +11,11 @@ import { DestinationCard } from "@/components/DestinationCard";
 import { Faq } from "@/components/Faq";
 import { Flag } from "@/components/Flag";
 import { JsonLd } from "@/components/JsonLd";
-import { PlanList } from "@/components/PlanList";
+import { PlanPicker } from "@/components/PlanPicker";
+import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { destinationPhoto, unsplashUrl } from "@/lib/catalog/photos";
-import { TrustBar } from "@/components/TrustBar";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -76,58 +75,64 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
       {productLd && <JsonLd data={productLd} />}
       <JsonLd data={faqLd(faqs)} />
 
-      <section className="relative isolate overflow-hidden bg-plum-950 text-white">
-        <ViewTransition name={`dest-${slug}`} share="morph" default="none">
-          <div className="absolute inset-0 -z-10">
-            {photo ? (
-              <Photo photo={photo} sizes="100vw" priority />
-            ) : (
-              <div className="absolute inset-0 bg-plum-800">
-                <Flag code={d.iso2} size={640} className="absolute inset-0 h-full w-full scale-125 opacity-60 blur-3xl" />
+      <div className="hero-wash">
+        <div className="container-page pt-6 pb-16">
+          <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }, { name: heading, path: `/esim/${slug}` }]} />
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
+            <header className="lg:col-start-1 lg:row-start-1 lg:pt-4">
+              <div className="flex items-center gap-4">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 sm:h-16 sm:w-16">
+                  <Flag code={d.iso2} size={96} className="absolute inset-0 h-full w-full rounded-none! ring-0!" />
+                </span>
+                <h1 className="hero-in text-4xl leading-[1.05] font-extrabold tracking-tight text-plum-950 sm:text-5xl">{heading}</h1>
               </div>
-            )}
+            </header>
+
+            <div id="plans" className="hero-in scroll-mt-24 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ ["--i" as string]: 1 }}>
+              <PlanPicker
+                destination={d.name}
+                plans={plans.map((p) => ({
+                  id: p.id,
+                  dataMb: p.dataMb,
+                  validityDays: p.validityDays,
+                  pricePence: p.pricePence,
+                  pricePerGbPence: p.pricePerGbPence,
+                  networks: p.networks,
+                  speed: p.speed,
+                  hotspot: p.hotspot,
+                }))}
+              />
+            </div>
+
+            <div className="lg:col-start-1 lg:row-start-2">
+              <p className="max-w-2xl text-lg leading-8 text-muted">{destinationIntro(d)}</p>
+              <ul className="mt-6 grid max-w-2xl gap-2.5 sm:grid-cols-2">
+                {[
+                  { icon: "qr" as const, t: "QR code in seconds, no app" },
+                  { icon: "sim" as const, t: "Keep your UK number for calls" },
+                  { icon: "globe" as const, t: d.kind === "country" ? `Runs on ${d.networks.slice(0, 2).join(" and ")}` : `${d.countries.length} countries on one plan` },
+                  { icon: "shield" as const, t: "Starts when you first connect" },
+                ].map((f) => (
+                  <li key={f.t} className="flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-line">
+                    <Icon name={f.icon} className="h-5 w-5 shrink-0 text-plum-700" />
+                    <span className="text-[0.9375rem] font-semibold text-plum-900">{f.t}</span>
+                  </li>
+                ))}
+              </ul>
+              {photo && (
+                <figure className="relative mt-8 hidden h-64 overflow-hidden rounded-[2rem] lg:block">
+                  <Photo photo={photo} sizes="(min-width: 1024px) 45vw, 100vw" />
+                  <PhotoCredit photo={photo} className="absolute right-3 bottom-3 rounded-full bg-black/35 px-2.5 py-1 text-white/90 backdrop-blur" />
+                </figure>
+              )}
+            </div>
           </div>
-        </ViewTransition>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-plum-950/95 via-plum-950/75 to-plum-950/20" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-plum-950/35 sm:hidden" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-plum-950/80 to-transparent" />
-
-        <div className="container-page flex min-h-[26rem] flex-col justify-end py-10 sm:min-h-[30rem] sm:py-14">
-          <Breadcrumbs light items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }, { name: heading, path: `/esim/${slug}` }]} />
-          <div className="mt-6 max-w-3xl">
-            <Flag code={d.iso2} size={48} className="hero-in mb-5 shadow-lg" />
-            <h1 className="hero-in font-display text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl" style={{ ["--i" as string]: 1 }}>
-              {heading}
-              {d.kind === "country" && <span className="block text-2xl font-bold text-white/70 sm:text-3xl">from the UK</span>}
-            </h1>
-            <p className="hero-in mt-5 max-w-2xl text-lg leading-8 text-white/85" style={{ ["--i" as string]: 2 }}>{destinationIntro(d)}</p>
-            {plans[0] && (
-              <div className="hero-in mt-7 flex flex-wrap items-center gap-4" style={{ ["--i" as string]: 3 }}>
-                <a href="#plans" className="btn-primary">See {d.name} plans</a>
-                <p className="text-white/80">
-                  From <span className="font-display text-3xl font-extrabold text-white">{formatGbp(plans[0].pricePence)}</span>, delivered instantly
-                </p>
-              </div>
-            )}
-          </div>
-          {photo && <PhotoCredit photo={photo} className="mt-8 self-end text-white/55" />}
         </div>
-      </section>
+      </div>
 
-      <section id="plans" className="container-page scroll-mt-20 py-14">
-        <h2 className="mb-6 font-display text-3xl font-extrabold text-plum-900 sm:text-4xl">Choose your {d.name} data plan</h2>
-        <PlanList plans={plans} />
-        <p className="mt-4 text-sm text-muted">Prices in GBP including VAT. Data only: calls and texts stay on your UK SIM. Validity starts when the eSIM first connects in {d.name}.</p>
-      </section>
-
-      <section className="bg-white py-10">
-        <div className="container-page">
-          <TrustBar />
-        </div>
-      </section>
-
-      <div className="container-page grid gap-12 py-12 lg:grid-cols-[2fr_1fr]">
-        <div className="prose-page">
+      <div className="container-page grid gap-8 pb-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="panel prose-page [&>h2:first-child]:mt-0">
           <h2>Why use an eSIM in {d.name}?</h2>
           <p>{roamingNote(d)}</p>
           {d.kind === "country" ? (
@@ -165,9 +170,9 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
           </div>
         </div>
 
-        <aside className="space-y-8">
+        <aside className="space-y-6">
           {regional.length > 0 && (
-            <div>
+            <div className="panel p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">Travelling further?</h2>
               <div className="space-y-2">
                 {regional.map((r) => (
@@ -177,7 +182,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
             </div>
           )}
           {guides.length > 0 && (
-            <div>
+            <div className="panel p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">{d.name} travel guides</h2>
               <ul className="space-y-2">
                 {guides.map((g) => (
@@ -187,7 +192,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
             </div>
           )}
           {related.length > 0 && (
-            <div>
+            <div className="panel p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">More in {REGION_LABELS[d.kind === "country" ? d.region : "europe"]}</h2>
               <div className="space-y-2">
                 {related.map((c) => (

@@ -5,10 +5,6 @@ import { SEARCH_ITEMS } from "@/lib/catalog/search";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DestinationCard } from "@/components/DestinationCard";
 import { DestinationSearch } from "@/components/DestinationSearch";
-import { DestinationTile } from "@/components/DestinationTile";
-import { Photo } from "@/components/Photo";
-import { PhotoCredit } from "@/components/PhotoCredit";
-import { SECTION_PHOTOS } from "@/lib/catalog/photos";
 
 export const metadata: Metadata = {
   title: "eSIM destinations: 60+ countries and regional plans",
@@ -24,58 +20,55 @@ export default async function DestinationsPage() {
     countries: COUNTRIES.filter((c) => c.region === k).sort((a, b) => a.name.localeCompare(b.name)),
   }));
 
-  const photo = SECTION_PHOTOS.airport;
+  const jump = [{ key: "regional", label: "Regional plans" }, ...groups.filter((g) => g.countries.length).map((g) => ({ key: g.key, label: g.label }))];
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-plum-950 text-white">
-        <div className="absolute inset-0 -z-10">
-          <Photo photo={photo} sizes="100vw" priority className="opacity-60" />
-          <div className="absolute inset-0 bg-gradient-to-r from-plum-950 via-plum-950/85 to-plum-900/40" />
-        </div>
-        <div className="container-page py-14 sm:py-20">
-          <Breadcrumbs light items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }]} />
-          <h1 className="hero-in mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Where are you going?</h1>
-          <p className="hero-in mt-4 text-lg text-plum-100" style={{ ["--i" as string]: 1 }}>
+      <section className="hero-wash">
+        <div className="container-page max-w-3xl pt-6 pb-32 text-center sm:pb-36">
+          <div className="text-left">
+            <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }]} />
+          </div>
+          <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-plum-950 sm:text-5xl">Where are you going?</h1>
+          <p className="hero-in mt-4 text-lg text-muted" style={{ ["--i" as string]: 1 }}>
             eSIMs for {COUNTRIES.length} countries and {REGIONS.length} regional plans, priced in pounds.
           </p>
-          <div className="hero-in mt-8 max-w-xl" style={{ ["--i" as string]: 2 }}>
-            <DestinationSearch items={SEARCH_ITEMS} size="md" />
+          <div className="hero-in mx-auto mt-8 max-w-xl text-left" style={{ ["--i" as string]: 2 }}>
+            <DestinationSearch items={SEARCH_ITEMS} />
           </div>
-          <nav aria-label="Jump to region" className="hero-in mt-6 flex flex-wrap gap-2 text-sm" style={{ ["--i" as string]: 3 }}>
-            {[{ key: "regional", label: "Regional plans" }, ...groups.filter((g) => g.countries.length).map((g) => ({ key: g.key, label: g.label }))].map((g) => (
-              <a key={g.key} href={`#${g.key}`} className="rounded-full bg-white/10 px-3 py-1.5 font-semibold ring-1 ring-white/15 transition-colors hover:bg-white/20">
+        </div>
+      </section>
+
+      <div className="container-page -mt-20 pb-16">
+        <div className="panel shadow-[0_30px_60px_-40px_rgb(29_21_48/0.35)]">
+          <nav aria-label="Jump to region" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            {jump.map((g) => (
+              <a key={g.key} href={`#${g.key}`} className="shrink-0 rounded-full bg-canvas px-4 py-2 text-sm font-semibold text-plum-900 transition-colors hover:bg-plum-50">
                 {g.label}
               </a>
             ))}
           </nav>
-          <PhotoCredit photo={photo} className="mt-10 block text-white/50" />
-        </div>
-      </section>
 
-      <div className="container-page pb-10">
-        <section id="regional" className="mt-14 scroll-mt-24">
-          <h2 className="reveal mb-6 font-display text-3xl font-extrabold text-plum-900">Regional plans</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {REGIONS.map((r) => (
-              <div key={r.slug} className="reveal">
-                <DestinationTile slug={r.slug} name={r.name} iso2={r.iso2} fromPence={prices[r.slug]} sub={`${r.countries.length} countries`} />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {groups.map((g) => (
-          <section key={g.key} id={g.key} className="mt-14 scroll-mt-24">
-            <h2 className="reveal mb-5 font-display text-2xl font-extrabold text-plum-900 sm:text-3xl">{g.label}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {g.countries.map((c) => (
-                <div key={c.slug} className="reveal">
-                  <DestinationCard slug={c.slug} name={c.name} iso2={c.iso2} fromPence={prices[c.slug]} />
-                </div>
+          <section id="regional" className="mt-10 scroll-mt-24">
+            <h2 className="mb-4 text-2xl font-extrabold text-plum-900">Regional plans</h2>
+            <p className="-mt-2 mb-4 text-muted">One eSIM that works across several countries.</p>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {REGIONS.map((r) => (
+                <DestinationCard key={r.slug} slug={r.slug} name={r.name} iso2={r.iso2} fromPence={prices[r.slug]} />
               ))}
             </div>
           </section>
-        ))}
+
+          {groups.map((g) => (
+            <section key={g.key} id={g.key} className="mt-10 scroll-mt-24">
+              <h2 className="mb-4 text-2xl font-extrabold text-plum-900">{g.label}</h2>
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {g.countries.map((c) => (
+                  <DestinationCard key={c.slug} slug={c.slug} name={c.name} iso2={c.iso2} fromPence={prices[c.slug]} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </>
   );

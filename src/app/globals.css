@@ -14,7 +14,7 @@
   --color-mint-500: #18b89a;
   --color-mint-300: #5ee6c9;
   --color-mint-50: #e6f8f3;
-  --color-canvas: #f8f6fc;
+  --color-canvas: #f4f2f8;
   --color-line: #e6e0f2;
   --color-ink: #1d1530;
   --color-muted: #5b5270;
@@ -120,42 +120,11 @@ p {
   }
 }
 
-/* ---------- Scroll reveal: pure CSS, scroll-driven where supported; content is always visible otherwise ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    translate: 0 28px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
 /* ---------- Hero load sequence (the one orchestrated motion moment) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero-in {
     animation: hero-in 900ms var(--ease-out-soft) both;
     animation-delay: calc(var(--i, 0) * 90ms + 100ms);
-  }
-  .ticket-in {
-    animation: ticket-in 1100ms var(--ease-out-soft) 450ms both;
-  }
-  .ticket-qr rect {
-    animation: qr-pop 420ms var(--ease-out-soft) both;
-    animation-delay: calc(1100ms + var(--d, 0) * 1ms);
-  }
-  .ticket-stamp {
-    animation: stamp 520ms var(--ease-out-soft) 1900ms both;
   }
 }
 @keyframes hero-in {
@@ -164,39 +133,8 @@ p {
     translate: 0 18px;
   }
 }
-@keyframes ticket-in {
-  from {
-    opacity: 0;
-    translate: 40px 30px;
-    rotate: 9deg;
-  }
-}
-@keyframes qr-pop {
-  from {
-    opacity: 0;
-    scale: 0.2;
-  }
-}
-@keyframes stamp {
-  from {
-    opacity: 0;
-    scale: 1.6;
-  }
-}
 
 /* ---------- View transitions between pages ---------- */
-::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-out-soft);
-}
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% {
-    filter: blur(3px);
-  }
-}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 220ms;
@@ -223,6 +161,21 @@ p {
 }
 @utility btn-ghost {
   @apply btn border border-line bg-white text-plum-700 hover:border-plum-600;
+}
+/* Page sections sit in large white panels on the soft canvas (yesim-style rhythm). */
+@utility panel {
+  @apply rounded-[2rem] bg-white p-5 sm:p-8 lg:p-10;
+}
+/* Light grey tile inside a panel: destination rows, feature boxes, plan options. */
+@utility soft-tile {
+  @apply rounded-2xl bg-canvas;
+}
+/* Soft brand wash for page headers: no photo, mint and lavender light on the canvas. */
+@utility hero-wash {
+  background:
+    radial-gradient(60% 80% at 15% 0%, rgb(24 184 154 / 0.22), transparent 70%),
+    radial-gradient(55% 75% at 90% 10%, rgb(90 67 160 / 0.22), transparent 70%),
+    linear-gradient(180deg, #f1ecfb 0%, var(--color-canvas) 100%);
 }
 @utility card {
   @apply rounded-2xl border border-line bg-white;

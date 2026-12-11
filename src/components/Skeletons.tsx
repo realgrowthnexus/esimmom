@@ -65,31 +65,29 @@ export function ListSkeleton({ rows = 3, label = "Loading" }: { rows?: number; l
 /** Full destination page placeholder: banner, then plan cards. */
 export function DestinationPageSkeleton() {
   return (
-    <div role="status" aria-label="Loading destination">
-      <div className="bg-plum-950">
-        <div className="container-page flex min-h-[26rem] flex-col justify-end gap-4 py-10 sm:min-h-[30rem]">
-          <span className="block h-4 w-48 rounded bg-white/10" />
-          <span className="block h-9 w-12 rounded bg-white/15" />
-          <span className="block h-14 w-2/3 max-w-xl rounded-lg bg-white/15" />
-          <span className="block h-5 w-full max-w-2xl rounded bg-white/10" />
-          <span className="block h-5 w-4/5 max-w-xl rounded bg-white/10" />
-        </div>
-      </div>
-      <div className="container-page grid gap-3 py-14 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="card space-y-4 p-5">
-            <div className="flex justify-between">
-              <Line w="35%" h="2rem" />
-              <Line w="20%" h="1rem" />
-            </div>
-            <Line w="90%" />
-            <Line w="70%" />
-            <div className="flex items-end justify-between border-t border-line pt-4">
-              <Line w="30%" h="2rem" />
-              <span className="skeleton block h-11 w-28 rounded-full!" />
-            </div>
+    <div role="status" aria-label="Loading destination" className="hero-wash">
+      <div className="container-page grid gap-6 pt-6 pb-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-8">
+        <div className="space-y-5 lg:pt-12">
+          <Line w="12rem" />
+          <div className="flex items-center gap-4">
+            <span className="skeleton block h-14 w-14 rounded-full! sm:h-16 sm:w-16" />
+            <Line w="60%" h="3rem" />
           </div>
-        ))}
+          <Line w="95%" />
+          <Line w="80%" />
+          <div className="grid gap-2.5 pt-2 sm:grid-cols-2">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <span key={i} className="skeleton block h-12 rounded-2xl!" />
+            ))}
+          </div>
+        </div>
+        <div className="panel space-y-2">
+          <Line w="60%" h="1.5rem" />
+          {Array.from({ length: 6 }).map((_, i) => (
+            <span key={i} className="skeleton block h-16 rounded-2xl!" />
+          ))}
+          <span className="skeleton mt-3 block h-36 rounded-2xl!" />
+        </div>
       </div>
     </div>
   );

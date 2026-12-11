@@ -1,4 +1,3 @@
-import { SECTION_PHOTOS } from "@/lib/catalog/photos";
 import type { Metadata } from "next";
 import { Faq } from "@/components/Faq";
 import { InfoPage } from "@/components/InfoPage";
@@ -41,7 +40,7 @@ const GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
 
 export default function Page() {
   return (
-    <InfoPage photo={SECTION_PHOTOS.hero} title="Frequently asked questions" path="/faq">
+    <InfoPage title="Frequently asked questions" path="/faq">
       <JsonLd data={faqLd(GROUPS.flatMap((g) => g.items))} />
       {GROUPS.map((g) => (
         <section key={g.title}>

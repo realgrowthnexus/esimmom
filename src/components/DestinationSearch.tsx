@@ -39,7 +39,7 @@ export function DestinationSearch({ items, size = "lg" }: { items: SearchItem[];
           id={`${listId}-input`}
           type="search"
           autoComplete="off"
-          placeholder="Where are you travelling? e.g. Egypt"
+          placeholder="Where to? e.g. Egypt"
           className={`min-w-0 flex-1 rounded-lg px-3 text-ink placeholder:text-muted focus:outline-none ${size === "lg" ? "py-3 text-lg" : "py-2 text-base"}`}
           value={q}
           onChange={(e) => {
