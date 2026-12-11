@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   applicationName: "eSIM Mom",
   openGraph: { type: "website", siteName: "eSIM Mom", locale: "en_GB" },
   twitter: { card: "summary_large_image" },
+  ...(process.env.SITE_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#3F2A78" };

@@ -39,7 +39,8 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - Client taste: simple and obvious, big clear prices, trust signals (Trustpilot, secure payment badges), phone/WhatsApp contact, professional (no "AI-generic" look).
 
 ## Stack & tools
-- **Next.js 16** (App Router, TypeScript, Turbopack, **Cache Components on**), Tailwind CSS v4, deployed on **Vercel** (not deployed yet).
+- **Next.js 16** (App Router, TypeScript, Turbopack, **Cache Components on**), Tailwind CSS v4.
+- Hosting: **Hostinger** Node.js (Touseef chose 2026-12-11; Vercel team is blocked for fair-use limits). Preview: https://immense-silver-bear-93.hostingersite.com (temporary free subdomain, account `u929865434`, `SITE_NOINDEX=1`).
 - **Supabase** Postgres for production data (service-role key, server only). Local dev falls back to a JSON file in `.data/`.
 - Own auth: email + password (scrypt) with an HMAC-signed session cookie (`esm_session`). Not Supabase Auth (keeps one code path for local + prod).
 - **Stripe Checkout** (test mode) + webhook. Without `STRIPE_SECRET_KEY` a mock payment page is used.
@@ -79,9 +80,9 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - 2026-12-11: every integration has a no-key fallback (mock provider, mock payment, JSON DB, email outbox) so the full flow runs locally.
 
 ## Current status
-First version built on branch `claude/confident-rubin-c4ckwc` (PR open). Runs end to end with mock data:
+v1 merged to `main` (PR #1). Preview live on Hostinger (see Stack) with mock provider, mock payments and the local JSON store. Runs end to end with mock data:
 search → destination page → plan → checkout → test payment → QR on screen + email (outbox) → My eSIMs → admin.
-~160 indexable pages (68 destination pages, ~80 guides, static pages). Not deployed. No real provider, Stripe, Supabase or Resend keys yet.
+~160 indexable pages (68 destination pages, ~80 guides, static pages). No real provider, Stripe, Supabase or Resend keys yet. Supabase: Touseef is creating a new free org for eSIM Mom (old org 'Realxxx' is at the 2-project free limit).
 
 ## Next steps
 1. Follow `HANDOFF.md`.
@@ -94,7 +95,12 @@ search → destination page → plan → checkout → test payment → QR on scr
 - `next dev` re-adds an agent block to `AGENTS.md`; keep it committed.
 - Legal pages are **draft templates** (marked on the page) with `[Company legal name]` placeholders: need client details + legal review.
 - Mock catalogue prices/networks are illustrative only, never real offers.
+- Hostinger deploy: its Git installation cannot see `realgrowthnexus` repos, so deploy by uploading `git archive --format=zip HEAD` to public_html (`hosting_files_generate-upload-url` + TUS curl), then `hosting_nodejs_start-build` (source `archive`, app_type `next`, node 22, npm). Or grant the Hostinger GitHub app access to the org in hPanel and use `hosting_deploy`.
+- Hostinger's build sandbox blocks loopback TCP: `experimental.turbopackPluginRuntimeStrategy: "workerThreads"` in `next.config.ts` is required.
+- Hostinger env vars are a **full replace** (`hosting_nodejs_replace-environment-variables`); always send every variable. `NEXT_PUBLIC_*` and `SITE_NOINDEX` need a rebuild.
+- On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
 - 2026-12-11: brain and handoff created from the client WhatsApp history and research.
 - 2026-12-11: stack + theme agreed; first full build (catalogue, provider layer, checkout, QR delivery, account, admin, SEO pages); E2E verified with Playwright; PR opened.
+- 2026-12-11: v1 merged; Vercel blocked (402), deployed preview to Hostinger via archive upload; added SITE_NOINDEX for previews.

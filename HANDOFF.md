@@ -7,8 +7,8 @@ First version is built and works end to end with mock data (see `CLAUDE.md` > Cu
 
 ## Next steps (in order; ask Touseef before anything irreversible)
 1. **Review feedback** on the PR from Touseef; apply changes.
-2. **Supabase:** Touseef creates (or approves creating) a project. Run `supabase/migrations/*.sql`, put `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel env (never in chat/code).
-3. **Vercel preview deploy** (ask first). Set env vars from `.env.example`: `SESSION_SECRET`, `ADMIN_EMAILS`, `NEXT_PUBLIC_SITE_URL`, Stripe test keys, Resend key.
+2. **Supabase:** Touseef is creating a new free org for eSIM Mom; then create a project in eu-west-2 (London). Run `supabase/migrations/*.sql`, put `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel env (never in chat/code).
+3. **Hosting:** preview is live on Hostinger (see `CLAUDE.md` > Stack and Gotchas for how to redeploy). Still to set: `ADMIN_EMAILS`, Supabase, Stripe test keys, Resend key.
 4. **Stripe test mode:** create webhook endpoint `<site>/api/stripe/webhook` for `checkout.session.completed` (+ `async_payment_succeeded`); test a payment with card 4242 4242 4242 4242.
 5. **Resend:** verify the sending domain once the domain is bought (domain purchase needs Touseef's OK).
 6. **Providers:** when keys are in `.env`:
