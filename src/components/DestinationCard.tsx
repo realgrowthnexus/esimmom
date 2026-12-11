@@ -8,9 +8,9 @@ export function DestinationCard({ slug, name, iso2, fromPence, sub }: { slug: st
   return (
     <Link
       href={`/esim/${slug}`}
-      className="soft-tile group flex items-center gap-3.5 px-4 py-3.5 transition-colors duration-200 hover:bg-plum-50 focus-visible:bg-plum-50"
+      className="soft-tile group flex items-center gap-3.5 px-4 py-3.5 transition-[background-color,translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-plum-50 hover:shadow-[0_12px_24px_-18px_rgb(29_21_48/0.5)] focus-visible:bg-plum-50"
     >
-      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10">
+      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6">
         <Flag code={iso2} size={56} className="absolute inset-0 h-full w-full rounded-none! ring-0!" />
       </span>
       <span className="min-w-0 flex-1">

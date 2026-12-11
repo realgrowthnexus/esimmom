@@ -1,3 +1,4 @@
+import { HeroBackdrop } from "./HeroBackdrop";
 /** Loading placeholders shaped like the content they stand in for. */
 
 function Line({ w = "100%", h = "0.875rem" }: { w?: string; h?: string }) {
@@ -65,7 +66,8 @@ export function ListSkeleton({ rows = 3, label = "Loading" }: { rows?: number; l
 /** Full destination page placeholder: banner, then plan cards. */
 export function DestinationPageSkeleton() {
   return (
-    <div role="status" aria-label="Loading destination" className="hero-wash">
+    <div role="status" aria-label="Loading destination" className="hero-shell">
+        <HeroBackdrop />
       <div className="container-page grid gap-6 pt-6 pb-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-8">
         <div className="space-y-5 lg:pt-12">
           <Line w="12rem" />

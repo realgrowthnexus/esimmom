@@ -13,6 +13,11 @@ import { PhoneMock } from "@/components/PhoneMock";
 import { Photo } from "@/components/Photo";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { faqLd, organizationLd } from "@/lib/seo";
+import { formatGbp } from "@/lib/money";
+import { Flag } from "@/components/Flag";
+import { DestinationMarquee } from "@/components/DestinationMarquee";
+import { PromoCarousel, type PromoSlide } from "@/components/PromoCarousel";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 
 const HOME_FAQ = [
   { q: "What is a travel eSIM?", a: "A digital SIM you download to your phone by scanning a QR code. It gives you local mobile data abroad while your UK SIM stays in your phone for calls and texts." },
@@ -40,8 +45,60 @@ const STEPS = [
 
 export default async function Home() {
   const popular = COUNTRIES.filter((c) => c.popular).slice(0, 12);
-  const prices = await fromPrices([...popular.map((c) => c.slug), ...REGIONS.map((r) => r.slug)]);
+  const prices = await fromPrices([...COUNTRIES.filter((c) => c.popular).map((c) => c.slug), ...REGIONS.map((r) => r.slug)]);
   const photo = SECTION_PHOTOS.arrival;
+  const roundFlag = (iso: string, cls: string) => (
+    <span key={iso} className={`relative shrink-0 overflow-hidden rounded-full shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)] ring-4 ring-white/70 ${cls}`}>
+      <Flag code={iso} size={96} className="absolute inset-0 h-full w-full rounded-none! ring-0!" />
+    </span>
+  );
+  const europe = REGIONS.find((r) => r.slug === "europe");
+  const slides: PromoSlide[] = [
+    {
+      id: "europe",
+      tone: "plum",
+      title: "One eSIM for all of Europe",
+      text: `${europe?.countries.length ?? 30} countries on one plan${prices.europe ? `, from ${formatGbp(prices.europe)}` : ""}. No swapping SIMs at borders.`,
+      href: "/esim/europe",
+      cta: "See Europe plans",
+      art: (
+        <div className="flex items-center pr-4 sm:pr-0">
+          {roundFlag("fr", "float-slow -ml-3 first:ml-0 h-16 w-16 sm:h-24 sm:w-24")}
+          {roundFlag("es", "float-slow float-slow-2 -ml-3 first:ml-0 h-12 w-12 sm:h-16 sm:w-16 -mt-10")}
+          {roundFlag("it", "float-slow float-slow-3 -ml-3 first:ml-0 h-14 w-14 sm:h-20 sm:w-20 mt-12")}
+          {roundFlag("gr", "float-slow float-slow-2 -ml-3 first:ml-0 h-11 w-11 sm:h-14 sm:w-14 -mt-6 hidden sm:block")}
+        </div>
+      ),
+    },
+    {
+      id: "install",
+      tone: "mint",
+      title: "Install now, start when you land",
+      text: "Your plan's days only count from the first connection abroad, so set it up at home on Wi-Fi.",
+      href: "/how-it-works",
+      cta: "See how it works",
+      art: (
+        <div className="float-slow mt-14 origin-top scale-75 sm:mt-10 sm:scale-90">
+          <PhoneMock variant="qr" />
+        </div>
+      ),
+    },
+    {
+      id: "sun",
+      tone: "peach",
+      title: "Egypt, Turkey or Dubai?",
+      text: `Local networks in the sun${prices.egypt ? `, from ${formatGbp(prices.egypt)}` : ""}. Keep your UK number for calls.`,
+      href: "/esim/egypt",
+      cta: "See Egypt plans",
+      art: (
+        <div className="flex items-center pr-4 sm:pr-0">
+          {roundFlag("eg", "float-slow -ml-3 first:ml-0 h-16 w-16 sm:h-24 sm:w-24")}
+          {roundFlag("tr", "float-slow float-slow-2 -ml-3 first:ml-0 h-12 w-12 sm:h-16 sm:w-16 -mt-10")}
+          {roundFlag("ae", "float-slow float-slow-3 -ml-3 first:ml-0 h-14 w-14 sm:h-20 sm:w-20 mt-12")}
+        </div>
+      ),
+    },
+  ];
 
   const rows = (items: { slug: string; name: string; iso2: string; sub?: string }[]) => (
     <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -56,29 +113,40 @@ export default async function Home() {
       <JsonLd data={organizationLd} />
       <JsonLd data={faqLd(HOME_FAQ)} />
 
-      {/* Hero: one clear job, finding your destination. */}
-      <section className="hero-wash">
-        <div className="container-page max-w-3xl pt-14 pb-36 text-center sm:pt-20 sm:pb-40">
-          <p className="hero-in inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-semibold text-plum-700 ring-1 ring-plum-100">
-            <span className="h-2 w-2 rounded-full bg-mint-500" aria-hidden />
-            Travel eSIMs for UK travellers
-          </p>
-          <h1 className="hero-in mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-plum-950 sm:text-6xl" style={{ ["--i" as string]: 1 }}>
+      {/* Hero: one clear job, finding your destination, on a living brand backdrop. */}
+      <section className="hero-shell">
+        <HeroBackdrop />
+        <div className="container-page max-w-3xl pt-12 text-center sm:pt-20">
+          <ul className="hero-in flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-plum-900">
+            {[`${COUNTRIES.length}+ countries`, "QR code in seconds", "UK support"].map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5">
+                <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" className="text-mint-700">
+                  <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <h1 className="hero-in mt-6 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-plum-950 sm:text-7xl" style={{ ["--i" as string]: 1 }}>
             Mobile data abroad, without the roaming bill
           </h1>
-          <p className="hero-in mx-auto mt-5 max-w-xl text-lg text-muted" style={{ ["--i" as string]: 2 }}>
-            {COUNTRIES.length}+ countries. Pay in pounds, scan a QR code, and you&rsquo;re online when you land.
+          <p className="hero-in mx-auto mt-5 max-w-xl text-lg text-plum-900/75" style={{ ["--i" as string]: 2 }}>
+            Pay in pounds, scan a QR code, and you&rsquo;re online the moment you land.
           </p>
           <div className="hero-in mx-auto mt-8 max-w-xl text-left" style={{ ["--i" as string]: 3 }}>
             <DestinationSearch items={SEARCH_ITEMS} />
           </div>
+        </div>
+        <div className="hero-in mt-10 pb-32 sm:pb-36" style={{ ["--i" as string]: 4 }}>
+          <DestinationMarquee items={COUNTRIES.filter((c) => c.popular).map((c) => ({ ...c, fromPence: prices[c.slug] }))} />
         </div>
       </section>
 
       <div className="container-page -mt-24 space-y-8 pb-16 sm:space-y-10">
         {/* Destinations: the main panel, overlapping the hero like a sheet. */}
         <section className="panel shadow-[0_30px_60px_-40px_rgb(29_21_48/0.35)]" aria-labelledby="dest-heading">
-          <h2 id="dest-heading" className="mb-5 text-2xl font-extrabold text-plum-900 sm:text-3xl">
+          <PromoCarousel slides={slides} />
+          <h2 id="dest-heading" className="mt-8 mb-5 text-2xl font-extrabold text-plum-900 sm:text-3xl">
             Popular destinations
           </h2>
           <DestinationTabs
@@ -93,14 +161,14 @@ export default async function Home() {
         </section>
 
         {/* Why: six concrete benefits, each answering a real worry. */}
-        <section className="panel" aria-labelledby="why-heading">
+        <section className="panel reveal" aria-labelledby="why-heading">
           <h2 id="why-heading" className="text-2xl font-extrabold text-plum-900 sm:text-3xl">
             Why UK travellers use eSIM Mom
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <li key={f.title} className="soft-tile p-5">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-plum-700 ring-1 ring-line">
+              <li key={f.title} className="soft-tile group p-5 transition-[translate,box-shadow,background-color] duration-300 ease-out hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(29_21_48/0.45)] hover:ring-1 hover:ring-line">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-plum-700 ring-1 ring-line transition-colors duration-300 group-hover:bg-mint-500 group-hover:text-plum-950 group-hover:ring-mint-500">
                   <Icon name={f.icon} />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-plum-900">{f.title}</h3>
@@ -114,7 +182,7 @@ export default async function Home() {
         </section>
 
         {/* How: a real sequence, so numbered steps with phone screens. */}
-        <section className="panel" aria-labelledby="how-heading">
+        <section className="panel reveal" aria-labelledby="how-heading">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="how-heading" className="text-2xl font-extrabold text-plum-900 sm:text-3xl">
@@ -143,7 +211,7 @@ export default async function Home() {
         </section>
 
         {/* What is an eSIM: the one place on the page where a photo earns its space. */}
-        <section className="panel grid items-stretch overflow-hidden p-0! sm:p-0! lg:grid-cols-2 lg:p-0!" aria-labelledby="what-heading">
+        <section className="panel reveal grid items-stretch overflow-hidden p-0! sm:p-0! lg:grid-cols-2 lg:p-0!" aria-labelledby="what-heading">
           <div className="p-5 sm:p-8 lg:p-12">
             <h2 id="what-heading" className="text-2xl font-extrabold text-plum-900 sm:text-3xl">
               What is an eSIM?
@@ -170,7 +238,7 @@ export default async function Home() {
           </figure>
         </section>
 
-        <section className="panel" aria-labelledby="faq-heading">
+        <section className="panel reveal" aria-labelledby="faq-heading">
           <div className="mx-auto max-w-3xl">
             <h2 id="faq-heading" className="text-2xl font-extrabold text-plum-900 sm:text-3xl">
               Questions UK travellers ask
@@ -184,7 +252,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="rounded-[2rem] bg-plum-950 px-6 py-12 text-center text-white sm:px-10 sm:py-16">
+        <section className="reveal relative isolate overflow-hidden rounded-[2rem] bg-plum-950 px-6 py-12 text-center text-white sm:px-10 sm:py-16">
           <h2 className="text-3xl font-extrabold sm:text-4xl">Going somewhere soon?</h2>
           <p className="mx-auto mt-3 max-w-lg text-plum-100">Get your eSIM now and install it before you fly. The plan only starts when you land.</p>
           <div className="mx-auto mt-8 max-w-xl text-left">

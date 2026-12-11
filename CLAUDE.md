@@ -59,7 +59,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - `src/lib/db/` — `Store` interface, `local.ts` (JSON), `supabase.ts`; schema in `supabase/migrations/`.
 - `src/lib/auth/` — password hashing, session cookie, `isAdmin` (`ADMIN_EMAILS`).
 - `src/app/` — routes: `/`, `/esim`, `/esim/[slug]`, `/guides`, `/guides/[slug]`, info + legal pages, `/checkout/[planId]`, `/checkout/mock/[orderId]`, `/checkout/success`, `/order/[id]?t=`, `/account` (+login/signup), `/admin`, `/api/stripe/webhook`, `sitemap.ts`, `robots.ts`.
-- `src/components/Photo.tsx` (client: fade-in + shimmer until loaded), `DestinationCard.tsx` (flag row: round flag, name, from-price), `DestinationTabs.tsx` (client tabs; all panels stay in the HTML for SEO), `PlanPicker.tsx` (client: select a plan, one Buy button), `PhoneMock.tsx` (illustrated phone screens for the steps), `Icon.tsx` (stroke icons), `Skeletons.tsx` (loading placeholders, also used by `loading.tsx` files).
+- `src/components/Photo.tsx` (client: fade-in + shimmer until loaded), `DestinationCard.tsx` (flag row: round flag, name, from-price), `DestinationTabs.tsx` (client tabs; all panels stay in the HTML for SEO), `PlanPicker.tsx` (client: select a plan, one Buy button), `PhoneMock.tsx` (illustrated phone screens for the steps), `Icon.tsx` (stroke icons), `HeroBackdrop.tsx`, `DestinationMarquee.tsx`, `PromoCarousel.tsx` (client), `SupportBubble.tsx`, `Skeletons.tsx` (loading placeholders, also used by `loading.tsx` files).
 - `src/proxy.ts` — returns a real 404 for unknown `/esim/*` and `/guides/*` slugs.
 - `.env.example` — every env variable, all optional for local dev.
 
@@ -69,7 +69,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - Pages that read cookies/params at request time wrap that part in `<Suspense>` (Cache Components rule).
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).
 - Tailwind v4: shared classes (`btn-primary`, `card`, `input`, `prose-page`…) are `@utility` blocks in `globals.css`, not `@layer components`.
-- Design (2026-12-11, Touseef picked yesim.app as the reference): soft `hero-wash` header (no photo) with a centred search, then content in large white `panel`s on the grey canvas, light grey `soft-tile` rows/boxes inside. Destination pages: title and facts left, sticky `PlanPicker` right (on mobile the picker comes straight after the title). Photos only where they explain something; flags carry the destination lists. Display font Bricolage Grotesque, body Instrument Sans (`layout.tsx`). One orchestrated hero load (`hero-in`); every animation respects `prefers-reduced-motion`.
+- Design (2026-12-11, Touseef picked yesim.app as the reference, and asked for it to feel "alive"): `hero-shell` header (inset, rounded bottom) with `HeroBackdrop` (drifting mint/violet/peach light + film grain) and a centred search; home adds a moving `DestinationMarquee` strip, an auto-advancing `PromoCarousel` (swipeable, pauses on hover/focus), looping phone-screen details, hover lifts, panel `reveal`s and a `SupportBubble` (WhatsApp when `NEXT_PUBLIC_WHATSAPP_NUMBER` is set, else /contact). No fake ratings: add a Trustpilot widget only once real reviews exist. Then then content in large white `panel`s on the grey canvas, light grey `soft-tile` rows/boxes inside. Destination pages: title and facts left, sticky `PlanPicker` right (on mobile the picker comes straight after the title). Photos only where they explain something; flags carry the destination lists. Display font Bricolage Grotesque, body Instrument Sans (`layout.tsx`). One orchestrated hero load (`hero-in`); every animation respects `prefers-reduced-motion`.
 - UI copy: British English, verb-first buttons, errors say how to fix.
 
 ## Key decisions
@@ -104,6 +104,7 @@ search → destination page → plan → checkout → test payment → QR on scr
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
+- 2026-12-11: made the site feel alive (yesim.app): living hero backdrop, destinations marquee, promo carousel, animated phone screens, hover lifts, support bubble.
 - 2026-12-11: layout rework after Touseef's feedback (too many images): yesim.app-style panels, tabs, flag rows, feature grid, phone-screen steps, plan picker; photos cut to two per page at most.
 - 2026-12-11: UI upgrade: Unsplash photography, new type, photo tiles, boarding-pass hero, scroll reveal, view transitions, skeletons.
 - 2026-12-11: brain and handoff created from the client WhatsApp history and research.

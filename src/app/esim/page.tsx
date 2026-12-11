@@ -5,6 +5,7 @@ import { SEARCH_ITEMS } from "@/lib/catalog/search";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DestinationCard } from "@/components/DestinationCard";
 import { DestinationSearch } from "@/components/DestinationSearch";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 
 export const metadata: Metadata = {
   title: "eSIM destinations: 60+ countries and regional plans",
@@ -23,7 +24,8 @@ export default async function DestinationsPage() {
   const jump = [{ key: "regional", label: "Regional plans" }, ...groups.filter((g) => g.countries.length).map((g) => ({ key: g.key, label: g.label }))];
   return (
     <>
-      <section className="hero-wash">
+      <section className="hero-shell">
+        <HeroBackdrop />
         <div className="container-page max-w-3xl pt-6 pb-32 text-center sm:pb-36">
           <div className="text-left">
             <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }]} />

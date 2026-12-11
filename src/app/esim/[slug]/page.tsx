@@ -16,6 +16,7 @@ import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { destinationPhoto, unsplashUrl } from "@/lib/catalog/photos";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -75,7 +76,8 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
       {productLd && <JsonLd data={productLd} />}
       <JsonLd data={faqLd(faqs)} />
 
-      <div className="hero-wash">
+      <div className="hero-shell">
+        <HeroBackdrop />
         <div className="container-page pt-6 pb-16">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Destinations", path: "/esim" }, { name: heading, path: `/esim/${slug}` }]} />
 
@@ -132,7 +134,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
       </div>
 
       <div className="container-page grid gap-8 pb-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="panel prose-page [&>h2:first-child]:mt-0">
+        <div className="panel reveal prose-page [&>h2:first-child]:mt-0">
           <h2>Why use an eSIM in {d.name}?</h2>
           <p>{roamingNote(d)}</p>
           {d.kind === "country" ? (
@@ -172,7 +174,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
 
         <aside className="space-y-6">
           {regional.length > 0 && (
-            <div className="panel p-5!">
+            <div className="panel reveal p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">Travelling further?</h2>
               <div className="space-y-2">
                 {regional.map((r) => (
@@ -182,7 +184,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
             </div>
           )}
           {guides.length > 0 && (
-            <div className="panel p-5!">
+            <div className="panel reveal p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">{d.name} travel guides</h2>
               <ul className="space-y-2">
                 {guides.map((g) => (
@@ -192,7 +194,7 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
             </div>
           )}
           {related.length > 0 && (
-            <div className="panel p-5!">
+            <div className="panel reveal p-5!">
               <h2 className="mb-3 text-lg font-bold text-plum-900">More in {REGION_LABELS[d.kind === "country" ? d.region : "europe"]}</h2>
               <div className="space-y-2">
                 {related.map((c) => (

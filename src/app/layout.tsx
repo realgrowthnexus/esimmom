@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CookieBanner } from "@/components/CookieBanner";
+import { SupportBubble } from "@/components/SupportBubble";
 import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ViewTransition>{children}</ViewTransition>
         </main>
         <SiteFooter />
+        <SupportBubble />
         <CookieBanner />
       </body>
     </html>

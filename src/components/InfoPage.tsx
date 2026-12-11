@@ -1,11 +1,13 @@
 import { Breadcrumbs } from "./Breadcrumbs";
+import { HeroBackdrop } from "./HeroBackdrop";
 
 /** Shared layout for info and legal pages: soft header, then the text in one white panel. */
 export function InfoPage({ title, path, intro, children }: { title: string; path: string; intro?: string; children: React.ReactNode }) {
   const crumbs = [{ name: "Home", path: "/" }, { name: title, path }];
   return (
     <>
-      <div className="hero-wash">
+      <div className="hero-shell">
+        <HeroBackdrop />
         <div className="container-page max-w-3xl pt-6 pb-24 sm:pb-28">
           <Breadcrumbs items={crumbs} />
           <h1 className="hero-in mt-8 text-4xl font-extrabold tracking-tight text-plum-950 sm:text-5xl">{title}</h1>
