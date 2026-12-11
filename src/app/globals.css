@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Theme C · Plum + Mint (chosen by Touseef 2026-12-11). Change brand colours here only. */
+@theme {
+  --color-plum-950: #1d1530;
+  --color-plum-900: #2a1b55;
+  --color-plum-800: #33226a;
+  --color-plum-700: #3f2a78;
+  --color-plum-600: #5a43a0;
+  --color-plum-100: #ece6f8;
+  --color-plum-50: #f3effb;
+  --color-mint-700: #0b7a65;
+  --color-mint-600: #0f9a80;
+  --color-mint-500: #18b89a;
+  --color-mint-300: #5ee6c9;
+  --color-mint-50: #e6f8f3;
+  --color-canvas: #f8f6fc;
+  --color-line: #e6e0f2;
+  --color-ink: #1d1530;
+  --color-muted: #5b5270;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mint-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-bold transition-colors duration-150 disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-mint-500 text-plum-950 hover:bg-mint-300;
+}
+@utility btn-plum {
+  @apply btn bg-plum-700 text-white hover:bg-plum-800;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-plum-700 hover:border-plum-600;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-3 text-base text-ink placeholder:text-muted/70 focus:border-plum-600 focus:outline-none;
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold text-ink;
+}
+@utility prose-page {
+  & h2 {
+    @apply mt-10 mb-3 text-2xl font-bold text-plum-900;
+  }
+  & h3 {
+    @apply mt-6 mb-2 text-lg font-bold text-plum-900;
+  }
+  & p,
+  & li {
+    @apply leading-7 text-ink/90;
+  }
+  & p {
+    @apply mb-4;
+  }
+  & ul {
+    @apply mb-4 list-disc space-y-1 pl-6;
+  }
+  & ol {
+    @apply mb-4 list-decimal space-y-1 pl-6;
+  }
+  & a {
+    @apply font-semibold text-plum-700 underline underline-offset-2;
+  }
+}

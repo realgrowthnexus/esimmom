@@ -1,28 +1,25 @@
-# Handoff — start building eSIM Mom
+# Handoff — next session
 
 **For the next Claude session.** Read `CLAUDE.md` first. Talk to Touseef in Roman Urdu; write everything in the repo in English.
 
-## Goal of this session
-A working first version of the site running locally / on a preview URL, with mock eSIM plans, Stripe test checkout, QR delivery and customer account. Then a PR for Touseef to review.
+## Where we are (2026-12-11)
+First version is built and works end to end with mock data (see `CLAUDE.md` > Current status). PR open from `claude/confident-rubin-c4ckwc`. Not deployed.
 
-## Steps
-1. **Agree the basics with Touseef (one short message, with a recommendation each):**
-   - Stack — recommend **Next.js (App Router, TypeScript) on Vercel**, **Supabase** (Postgres + auth for customer accounts and admin), **Stripe** (Checkout, test mode), **Resend** for emails. Static/ISR destination pages for SEO.
-   - Colour theme — show 2–3 small palettes as a visual preview; he picks.
-2. **Scaffold** the app and record the stack and folder layout in `CLAUDE.md`.
-3. **Provider layer:** a `Provider` interface (list countries/plans, get price, create order, get order/QR, webhook handler) with a **mock** implementation first, then **eSIMHub sandbox** (docs.esimhub.link) and **eSIM Access** adapters. Keys only from `.env`; add `.env.example` with variable names.
-4. **Pages:** home (search a country), destinations index, destination template (e.g. `/esim/egypt` "eSIM for Egypt from UK": plans, data, validity, network, price, coverage, FAQ, JSON-LD), regional plans, how it works (no app, scan QR), compatibility, FAQ, contact, legal (privacy, terms, refund, cookies + cookie banner).
-5. **Checkout:** Stripe Checkout (test) → webhook → create provider order → save order → show QR + install steps → send email.
-6. **Customer account:** sign up / log in, orders list, QR codes, order history.
-7. **Admin:** orders, customers, provider status.
-8. **SEO base:** metadata, sitemap.xml, robots.txt, canonical URLs, internal links; plan the 180+ pages (destinations + guides) as data-driven templates.
-9. Update `CLAUDE.md` (Stack, Structure, Conventions, Key decisions, Current status, Next steps, Session log), commit on a branch, push, open a PR.
+## Next steps (in order; ask Touseef before anything irreversible)
+1. **Review feedback** on the PR from Touseef; apply changes.
+2. **Supabase:** Touseef creates (or approves creating) a project. Run `supabase/migrations/*.sql`, put `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel env (never in chat/code).
+3. **Vercel preview deploy** (ask first). Set env vars from `.env.example`: `SESSION_SECRET`, `ADMIN_EMAILS`, `NEXT_PUBLIC_SITE_URL`, Stripe test keys, Resend key.
+4. **Stripe test mode:** create webhook endpoint `<site>/api/stripe/webhook` for `checkout.session.completed` (+ `async_payment_succeeded`); test a payment with card 4242 4242 4242 4242.
+5. **Resend:** verify the sending domain once the domain is bought (domain purchase needs Touseef's OK).
+6. **Providers:** when keys are in `.env`:
+   - Verify `src/lib/providers/esimaccess.ts` against the real docs (docs are JS-rendered; read in a browser) and fix endpoints/units.
+   - Implement `src/lib/providers/esimhub.ts` against the eSIMHub sandbox.
+   - Add provider webhooks (order ready / usage) and regional plan mapping.
+   - Run the **price comparison basket** (Egypt 5GB 7d, France 10GB 15d, Europe 10GB 30d, Turkey 5GB 7d) on both; report a table to Touseef.
+7. **Content:** hand-written copy for the top 20 destinations and guides (templates are a starting point); reach 180+ pages (more destinations/guides in `src/lib/catalog/`).
+8. **Client details needed (Touseef gets them):** company legal name + address, support email, WhatsApp number, Trustpilot link, legal review of `/terms`, `/privacy`, `/refund-policy`, `/cookies`.
+9. Nice to have: password reset email, order confirmation for pending provider orders via webhook, analytics after cookie consent, OG images.
 
 ## Waiting on others
-- **Provider API keys** (eSIMHub test key, eSIM Access access code): Touseef gets them from the client's dashboards and puts them in `.env` himself.
-- **Price comparison** of the basket (Egypt 5GB 7d, France 10GB 15d, Europe 10GB 30d, Turkey 5GB 7d) once keys exist — report as a table to Touseef.
-- **Domain** purchase and **colour theme** choice.
-
-## Done when
-- Site runs with mock plans end to end (choose plan → Stripe test payment → QR shown + emailed → visible in account and admin).
-- PR open, `CLAUDE.md` updated.
+- Provider API keys (eSIMHub test key, eSIM Access access code) — Touseef puts them in `.env`.
+- Domain purchase and go-live approval for Stripe live mode.

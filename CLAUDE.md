@@ -34,34 +34,67 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 
 ## Brand and design
 - Name: **eSIM Mom**. Domain not bought yet (`esimmom.com` / `esimmom.co.uk` were free on 2026-12-10; buy only with Touseef's OK).
-- Colour theme: **not decided** (Touseef asked the client; no answer). Propose one and let Touseef choose.
+- Colour theme: **C · Plum + Mint** (Touseef chose 2026-12-11): plum `#3F2A78` primary, mint `#18B89A` accent (dark text on mint for contrast), canvas `#F8F6FC`. Tokens live only in `src/app/globals.css` (`@theme`).
 - References the client likes: maya.net, airalo.com, nomadesim.com, esimo.io, intlroam.com (clean destination pages showing data, validity, network, price).
 - Client taste: simple and obvious, big clear prices, trust signals (Trustpilot, secure payment badges), phone/WhatsApp contact, professional (no "AI-generic" look).
 
 ## Stack & tools
-TBD by the first build session (recommendation in `HANDOFF.md`). Record the final choice here.
+- **Next.js 16** (App Router, TypeScript, Turbopack, **Cache Components on**), Tailwind CSS v4, deployed on **Vercel** (not deployed yet).
+- **Supabase** Postgres for production data (service-role key, server only). Local dev falls back to a JSON file in `.data/`.
+- Own auth: email + password (scrypt) with an HMAC-signed session cookie (`esm_session`). Not Supabase Auth (keeps one code path for local + prod).
+- **Stripe Checkout** (test mode) + webhook. Without `STRIPE_SECRET_KEY` a mock payment page is used.
+- **Resend** for email. Without `RESEND_API_KEY` emails are written to `.data/outbox/`.
+- `qrcode` for QR images, `flag-icons` SVGs copied to `public/flags/`.
+- Commands: `npm run dev`, `npm run build`, `npm run lint` (eslint). E2E was checked with a Playwright script (not committed yet).
 
 ## Structure
-TBD. Record key folders and files here as they are created.
 - `docs/esim-providers.md` — provider comparison (2026-12-10).
+- `src/lib/catalog/destinations.ts` — **all countries + regions** (slug, ISO, networks, price level). Add a destination here and its page, guide, sitemap entry and mock plans appear.
+- `src/lib/catalog/content.ts` — template copy: destination intro/FAQ, guides (general + "best eSIM for X" + "Does my UK phone work in X").
+- `src/lib/providers/` — `types.ts` (`EsimProvider` interface), `mock.ts`, `esimaccess.ts` (unverified), `esimhub.ts` (stub), `index.ts` (registry; `ESIM_PROVIDER` picks the catalogue).
+- `src/lib/pricing.ts` — wholesale USD → retail GBP (`PRICING_*` env), `getRetailPlans` cached 1h with `"use cache"`.
+- `src/lib/orders.ts` — checkout start, `markPaidAndFulfil` (idempotent), email.
+- `src/lib/db/` — `Store` interface, `local.ts` (JSON), `supabase.ts`; schema in `supabase/migrations/`.
+- `src/lib/auth/` — password hashing, session cookie, `isAdmin` (`ADMIN_EMAILS`).
+- `src/app/` — routes: `/`, `/esim`, `/esim/[slug]`, `/guides`, `/guides/[slug]`, info + legal pages, `/checkout/[planId]`, `/checkout/mock/[orderId]`, `/checkout/success`, `/order/[id]?t=`, `/account` (+login/signup), `/admin`, `/api/stripe/webhook`, `sitemap.ts`, `robots.ts`.
+- `src/proxy.ts` — returns a real 404 for unknown `/esim/*` and `/guides/*` slugs.
+- `.env.example` — every env variable, all optional for local dev.
 
 ## Conventions
-TBD (naming, code style). Currency GBP by default (UK audience); show prices clearly incl. any fees.
+- Currency GBP by default (UK audience); prices incl. VAT, rounded to .49/.99. Money stored as integer pence (GBP) / cents (USD).
+- Plan ids are `${provider}:${providerCode}` (e.g. `mock:EG-EGYPT-5GB-7D`); URL-encode them in links.
+- Pages that read cookies/params at request time wrap that part in `<Suspense>` (Cache Components rule).
+- Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).
+- Tailwind v4: shared classes (`btn-primary`, `card`, `input`, `prose-page`…) are `@utility` blocks in `globals.css`, not `@layer components`.
+- UI copy: British English, verb-first buttons, errors say how to fix.
 
 ## Key decisions
 - 2026-12-10: separate standalone site, brand "eSIM Mom" (client's idea: people search "esim").
 - 2026-12-10: online payment on this site (unlike the client's enquiry-only holiday site).
 - 2026-12-10: customer account must show purchases, QR codes, order history.
 - 2026-12-11: build in this repo (`realgrowthnexus/esimmom`).
+- 2026-12-11: stack Next.js + Supabase + Stripe + Resend on Vercel (Touseef approved).
+- 2026-12-11: colour theme C · Plum + Mint (Touseef chose).
+- 2026-12-11: own email/password auth instead of Supabase Auth; guest checkout allowed, orders linked to accounts by email.
+- 2026-12-11: every integration has a no-key fallback (mock provider, mock payment, JSON DB, email outbox) so the full flow runs locally.
 
 ## Current status
-Repo created; brain + handoff added. No code yet.
+First version built on branch `claude/confident-rubin-c4ckwc` (PR open). Runs end to end with mock data:
+search → destination page → plan → checkout → test payment → QR on screen + email (outbox) → My eSIMs → admin.
+~160 indexable pages (68 destination pages, ~80 guides, static pages). Not deployed. No real provider, Stripe, Supabase or Resend keys yet.
 
 ## Next steps
 1. Follow `HANDOFF.md`.
 
 ## Gotchas
 - This repo is public: no secrets, no client personal data.
+- Provider docs (docs.esimhub.link, docs.esimaccess.com) are JavaScript-rendered; automated fetch returns an empty page. Read them in a browser or ask Touseef to paste/export them.
+- `src/lib/providers/esimaccess.ts` endpoints/headers/units are **unverified** (written from general knowledge). Verify before first real order.
+- Cache Components: a `notFound()` inside a streamed page still returns HTTP 200; that's why `src/proxy.ts` checks slugs first.
+- `next dev` re-adds an agent block to `AGENTS.md`; keep it committed.
+- Legal pages are **draft templates** (marked on the page) with `[Company legal name]` placeholders: need client details + legal review.
+- Mock catalogue prices/networks are illustrative only, never real offers.
 
 ## Session log
 - 2026-12-11: brain and handoff created from the client WhatsApp history and research.
+- 2026-12-11: stack + theme agreed; first full build (catalogue, provider layer, checkout, QR delivery, account, admin, SEO pages); E2E verified with Playwright; PR opened.

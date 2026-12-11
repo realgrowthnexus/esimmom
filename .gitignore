@@ -3,5 +3,12 @@
 !.env.example
 node_modules/
 .next/
+out/
 .vercel/
 *.pem
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+# local dev database and email outbox (mock mode)
+/.data/
