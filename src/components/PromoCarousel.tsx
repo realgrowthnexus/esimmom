@@ -3,13 +3,24 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type PromoSlide = { id: string; title: string; text: string; href: string; cta: string; tone: "plum" | "mint" | "peach"; art: React.ReactNode };
+export type PromoSlide = { id: string; title: string; text: string; href: string; cta: string; tone: "plum" | "mint" | "lilac"; art: React.ReactNode };
 
+// Solid brand colours; the shared motif is the eSIM Mom SIM-card outline (from the logo).
 const TONES = {
-  plum: "bg-gradient-to-br from-plum-700 via-plum-600 to-[#8a6ee0] text-white",
-  mint: "bg-gradient-to-br from-mint-600 via-mint-500 to-[#6fe3c9] text-plum-950",
-  peach: "bg-gradient-to-br from-[#ff9f7a] via-[#ffb98f] to-[#ffd9a8] text-plum-950",
+  plum: "bg-plum-700 text-white",
+  mint: "bg-mint-500 text-plum-950",
+  lilac: "bg-plum-100 text-plum-950",
 };
+
+function SimMotif() {
+  return (
+    <svg aria-hidden viewBox="0 0 32 32" className="pointer-events-none absolute -right-10 -bottom-16 h-80 w-80 rotate-[-14deg] opacity-[0.12]" fill="none" stroke="currentColor" strokeWidth="1.1">
+      <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <rect x="11" y="13" width="10" height="10" rx="1.5" />
+      <path d="M16 13v10M11 18h10" />
+    </svg>
+  );
+}
 
 /**
  * Promo banners that move on by themselves (yesim-style). Native horizontal scroll with snap,
@@ -68,6 +79,7 @@ export function PromoCarousel({ slides }: { slides: PromoSlide[] }) {
             aria-label={`${i + 1} of ${slides.length}`}
             className={`relative flex min-h-[13rem] w-full shrink-0 snap-start items-center overflow-hidden rounded-3xl p-6 sm:min-h-[12rem] sm:p-8 ${TONES[s.tone]}`}
           >
+            <SimMotif />
             <div className="relative z-10 md:max-w-md">
               <h3 className="text-2xl leading-tight font-extrabold sm:text-3xl">{s.title}</h3>
               <p className="mt-2 text-[0.9375rem] leading-6 opacity-90 sm:text-base">{s.text}</p>

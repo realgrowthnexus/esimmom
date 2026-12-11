@@ -120,31 +120,37 @@ p {
   }
 }
 
-/* ---------- Living hero backdrop ---------- */
-.hero-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.75;
+/* ---------- Branded hero: flight routes from London over the dotted map ---------- */
+.route-line { opacity: 0.55; }
+/* Keep the headline area clear: routes fade out behind the copy. Mobile only shows them below the search. */
+.route-mask {
+  mask-image: linear-gradient(to bottom, transparent 62%, black 78%);
 }
-.hero-blob-a { width: 55%; height: 80%; left: -10%; top: -25%; }
-.hero-blob-b { width: 50%; height: 85%; right: -12%; top: -20%; }
-.hero-blob-c { width: 40%; height: 60%; left: 30%; bottom: -35%; opacity: 0.6; }
-.hero-blob-d { width: 30%; height: 50%; right: 15%; bottom: -25%; opacity: 0.45; }
-.hero-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.16;
-  mix-blend-mode: overlay;
+@media (min-width: 64rem) {
+  .route-mask {
+    mask-image: radial-gradient(ellipse 36% 44% at 50% 45%, rgb(0 0 0 / 0.08) 25%, black 90%);
+  }
 }
+/* Keeps hero copy crisp where it crosses the routes. */
+.hero-copy { text-shadow: 0 2px 18px var(--color-plum-800), 0 0 40px var(--color-plum-800); }
+.route-pin,
+.route-home { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-blob-a { animation: drift-a 19s ease-in-out infinite alternate; }
-  .hero-blob-b { animation: drift-b 23s ease-in-out infinite alternate; }
-  .hero-blob-c { animation: drift-c 17s ease-in-out infinite alternate; }
-  .hero-blob-d { animation: drift-a 27s ease-in-out infinite alternate-reverse; }
+  .route-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: route-draw 1.6s var(--ease-out-soft) forwards;
+    animation-delay: calc(var(--i, 0) * 140ms + 500ms);
+  }
+  .route-pin { animation: route-pin 2.4s ease-out infinite; animation-delay: calc(var(--i, 0) * 230ms); }
+  .route-home { animation: route-home 2.4s ease-out infinite; }
 }
-@keyframes drift-a { to { translate: 18% 14%; scale: 1.15; } }
-@keyframes drift-b { to { translate: -16% 18%; scale: 0.9; } }
-@keyframes drift-c { to { translate: -22% -18%; scale: 1.2; } }
+@media (prefers-reduced-motion: reduce) {
+  .route-plane { display: none; }
+}
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes route-pin { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 1.6; opacity: 0.6; } }
+@keyframes route-home { from { scale: 1; opacity: 0.9; } to { scale: 4; opacity: 0; } }
 
 /* ---------- Marquee (destinations strip): pauses on hover/focus, becomes a scroll row without motion ---------- */
 .marquee {

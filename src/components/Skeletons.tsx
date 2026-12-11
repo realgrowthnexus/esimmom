@@ -69,7 +69,7 @@ export function DestinationPageSkeleton() {
     <div role="status" aria-label="Loading destination" className="hero-shell">
         <HeroBackdrop />
       <div className="container-page grid gap-6 pt-6 pb-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-x-8">
-        <div className="space-y-5 lg:pt-12">
+        <div className="space-y-5 lg:pt-12 [&_.skeleton]:bg-white/10">
           <Line w="12rem" />
           <div className="flex items-center gap-4">
             <span className="skeleton block h-14 w-14 rounded-full! sm:h-16 sm:w-16" />
