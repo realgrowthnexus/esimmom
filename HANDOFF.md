@@ -15,7 +15,7 @@ v1 plus three UI passes are merged (PRs #1, #3, #4). The preview on Hostinger ru
    - Implement `src/lib/providers/esimhub.ts` against the eSIMHub sandbox.
    - Add provider webhooks (order ready / usage) and regional plan mapping.
    - Run the **price comparison basket** (Egypt 5GB 7d, France 10GB 15d, Europe 10GB 30d, Turkey 5GB 7d) on both; report a table to Touseef.
-7. **Content:** hand-written copy for the top 20 destinations and guides (templates are a starting point); reach 180+ pages (more destinations/guides in `src/lib/catalog/`).
+7. **Content:** top 20 destinations have hand-written copy (`src/lib/catalog/editorial.ts`, 2026-12-13). Next: more destinations and topic guides (e.g. travel tips per country), and a review of the copy by Touseef/client.
 8. **Client details needed (Touseef gets them):** company legal name + address, support email, WhatsApp number, Trustpilot link, legal review of `/terms`, `/privacy`, `/refund-policy`, `/cookies`.
 9. Nice to have: password reset email, order confirmation for pending provider orders via webhook, analytics after cookie consent, OG images.
 
