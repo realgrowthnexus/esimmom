@@ -1,10 +1,9 @@
 // Template copy for destination and guide pages. Each page mixes destination-specific facts
 // (networks, region, nearby countries, regional plans) so pages are not thin duplicates.
-// Hand-written copy for the top 20 destinations lives in editorial.ts and is layered on top.
+// TODO(content): replace/extend with hand-written editorial copy for the top 20 destinations.
 
 import { COUNTRIES, REGIONS, isEuRoamingCountry, type Country, type Destination } from "./destinations";
 import type { FaqItem } from "@/components/Faq";
-import { EDITORIAL, editorialFor } from "./editorial";
 
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
@@ -33,7 +32,6 @@ export function destinationFaq(d: Destination): FaqItem[] {
   const name = d.name;
   const nets = d.kind === "country" ? list(d.networks) : "the best local network in each country";
   return [
-    ...(editorialFor(d.slug)?.faq ?? []),
     {
       q: `Will an eSIM work in ${name} with my UK phone?`,
       a: `Yes, if your phone supports eSIM and is unlocked. Most iPhones from the XS/XR onwards, Google Pixel 3 and later, and Samsung Galaxy S20 and later support eSIM. Check our compatible phones list before you buy.`,
@@ -109,14 +107,12 @@ function phoneWorksGuide(c: Country): Guide {
 }
 
 function bestEsimGuide(c: Country): Guide {
-  const ed = editorialFor(c.slug);
   return {
     slug: `best-esim-for-${c.slug}`,
     title: `Best eSIM for ${c.name} from the UK`,
     description: `How to choose an eSIM for ${c.name}: how much data you need, which network, and how to install it before you fly from the UK.`,
     destination: c.slug,
     sections: [
-      ...(ed ? [{ h: `Travelling to ${c.name}`, p: [ed.lead] }, ...ed.tips.map((t) => ({ h: t.h, p: [t.p] }))] : []),
       {
         h: "How much data do you need?",
         p: [
@@ -183,7 +179,7 @@ const GENERAL_GUIDES: Guide[] = [
 
 export const GUIDES: Guide[] = [
   ...GENERAL_GUIDES,
-  ...COUNTRIES.filter((c) => c.popular || c.slug in EDITORIAL).map(bestEsimGuide),
+  ...COUNTRIES.filter((c) => c.popular).map(bestEsimGuide),
   ...COUNTRIES.map(phoneWorksGuide),
 ];
 

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COUNTRIES, DESTINATIONS, REGION_LABELS, getDestination, regionsCovering, relatedCountries } from "@/lib/catalog/destinations";
 import { destinationFaq, destinationIntro, guidesForDestination, roamingNote } from "@/lib/catalog/content";
-import { editorialFor } from "@/lib/catalog/editorial";
 import { getRetailPlans } from "@/lib/pricing";
 import { formatGbp } from "@/lib/money";
 import { absUrl, faqLd } from "@/lib/seo";
@@ -46,7 +44,6 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
 
   const plans = await getRetailPlans(slug);
   const faqs = destinationFaq(d);
-  const editorial = editorialFor(d.slug);
   const guides = guidesForDestination(slug);
   const regional = d.kind === "country" ? regionsCovering(slug) : [];
   const related = d.kind === "country" ? relatedCountries(d) : [];
@@ -140,18 +137,6 @@ export default async function DestinationPage({ params }: PageProps<"/esim/[slug
         <div className="panel reveal prose-page [&>h2:first-child]:mt-0">
           <h2>Why use an eSIM in {d.name}?</h2>
           <p>{roamingNote(d)}</p>
-          {editorial && (
-            <>
-              <h2>Mobile data in {d.name}: what to know</h2>
-              <p>{editorial.lead}</p>
-              {editorial.tips.map((t) => (
-                <Fragment key={t.h}>
-                  <h3>{t.h}</h3>
-                  <p>{t.p}</p>
-                </Fragment>
-              ))}
-            </>
-          )}
           {d.kind === "country" ? (
             <>
               <h2>Coverage and networks in {d.name}</h2>

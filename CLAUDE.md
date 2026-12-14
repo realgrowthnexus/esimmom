@@ -52,7 +52,6 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - `docs/esim-providers.md` — provider comparison (2026-12-10).
 - `src/lib/catalog/destinations.ts` — **all countries + regions** (slug, ISO, networks, price level). Add a destination here and its page, guide, sitemap entry and mock plans appear.
 - `src/lib/catalog/photos.ts` — Unsplash stock photos per destination + section photos (hotlinked from images.unsplash.com, credited with `PhotoCredit`). Used sparingly: one photo on the home page ("What is an eSIM?") and one contained photo per destination page (desktop only, skipped when none).
-- `src/lib/catalog/editorial.ts` — hand-written copy for the top 20 destinations (lead, practical tips, extra FAQs; no prices or speed claims). Shown on `/esim/[slug]` ("what to know") and in the "Best eSIM for X" guide, which is generated for popular countries plus every country with editorial copy.
 - `src/lib/catalog/content.ts` — template copy: destination intro/FAQ, guides (general + "best eSIM for X" + "Does my UK phone work in X").
 - `src/lib/providers/` — `types.ts` (`EsimProvider` interface), `mock.ts`, `esimaccess.ts` (unverified), `esimhub.ts` (stub), `index.ts` (registry; `ESIM_PROVIDER` picks the catalogue).
 - `src/lib/pricing.ts` — wholesale USD → retail GBP (`PRICING_*` env), `getRetailPlans` cached 1h with `"use cache"`.
@@ -105,7 +104,6 @@ search → destination page → plan → checkout → test payment → QR on scr
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
-- 2026-12-13: editorial copy for the top 20 destinations (14 popular + Croatia, Cyprus, Malta, Maldives, Indonesia, Mexico); 6 new "Best eSIM for X" guides (182 pages).
 - 2026-12-11: Supabase project created and schema applied; preview switched from the JSON file to Supabase via the `store` Edge Function.
 - 2026-12-11: branded hero: gradients replaced by solid plum + dotted world map + London flight routes; solid promo slides with SIM motif.
 - 2026-12-11: made the site feel alive (yesim.app): living hero backdrop, destinations marquee, promo carousel, animated phone screens, hover lifts, support bubble.
