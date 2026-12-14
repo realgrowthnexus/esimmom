@@ -2,12 +2,13 @@
 
 **For the next Claude session.** Read `CLAUDE.md` first. Talk to Touseef in Roman Urdu; write everything in the repo in English.
 
-## Where we are (2026-12-13)
-v1 plus three UI passes are merged (PRs #1, #3, #4). The preview on Hostinger runs end to end with mock provider and mock payments, and stores data in Supabase via the `store` Edge Function (PR #5, see `CLAUDE.md` > Current status).
+## Where we are (2026-12-11)
+First version is built and works end to end with mock data (see `CLAUDE.md` > Current status). PR open from `claude/confident-rubin-c4ckwc`. Not deployed.
 
 ## Next steps (in order; ask Touseef before anything irreversible)
-1. ~~Supabase~~ done 2026-12-11. Test rows (`@example.com`) are still in `orders`/`customers`; delete them when Touseef confirms.
-2. **Hosting:** preview is live on Hostinger (see `CLAUDE.md` > Stack and Gotchas for how to redeploy). Still to set: `ADMIN_EMAILS`, Stripe test keys, Resend key, `NEXT_PUBLIC_WHATSAPP_NUMBER`. Env is a full replace: current keys are `NEXT_PUBLIC_SITE_URL`, `SESSION_SECRET`, `ESIM_PROVIDER`, `SITE_NOINDEX`, `SUPABASE_URL`, `SUPABASE_STORE_SECRET` (values are not in the repo; a new `SESSION_SECRET` only logs preview users out, but a new `SUPABASE_STORE_SECRET` also needs its SHA-256 updated in `app_config`).
+1. **Review feedback** on the PR from Touseef; apply changes.
+2. **Supabase:** Touseef is creating a new free org for eSIM Mom; then create a project in eu-west-2 (London). Run `supabase/migrations/*.sql`, put `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel env (never in chat/code).
+3. **Hosting:** preview is live on Hostinger (see `CLAUDE.md` > Stack and Gotchas for how to redeploy). Still to set: `ADMIN_EMAILS`, Supabase, Stripe test keys, Resend key.
 4. **Stripe test mode:** create webhook endpoint `<site>/api/stripe/webhook` for `checkout.session.completed` (+ `async_payment_succeeded`); test a payment with card 4242 4242 4242 4242.
 5. **Resend:** verify the sending domain once the domain is bought (domain purchase needs Touseef's OK).
 6. **Providers:** when keys are in `.env`:

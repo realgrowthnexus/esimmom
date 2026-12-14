@@ -42,8 +42,6 @@ export const config = {
   supabase: {
     url: env("SUPABASE_URL"),
     serviceRoleKey: env("SUPABASE_SERVICE_ROLE_KEY"),
-    /** Shared secret for the `store` Edge Function; used when no service-role key is set. */
-    storeSecret: env("SUPABASE_STORE_SECRET"),
   },
 
   email: {
@@ -53,6 +51,5 @@ export const config = {
 };
 
 export const isStripeEnabled = () => !!config.stripe.secretKey;
-export const isSupabaseEnabled = () =>
-  !!(config.supabase.url && (config.supabase.serviceRoleKey || config.supabase.storeSecret));
+export const isSupabaseEnabled = () => !!(config.supabase.url && config.supabase.serviceRoleKey);
 export const isResendEnabled = () => !!config.email.resendKey;
