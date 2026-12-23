@@ -2,12 +2,12 @@
 
 **For the next Claude session.** Read `CLAUDE.md` first. Talk to Touseef in Roman Urdu; write everything in the repo in English.
 
-## Where we are (2026-12-11)
-First version is built and works end to end with mock data (see `CLAUDE.md` > Current status). PR open from `claude/confident-rubin-c4ckwc`. Not deployed.
+## Where we are (2026-12-23)
+The first version works end to end with mock data and is live on the Hostinger preview (see `CLAUDE.md` > Current status). PRs #4, #5 and #6 were reverted on 2026-12-14.
 
 ## Next steps (in order; ask Touseef before anything irreversible)
-1. **Review feedback** on the PR from Touseef; apply changes.
-2. **Supabase:** Touseef is creating a new free org for eSIM Mom; then create a project in eu-west-2 (London). Run `supabase/migrations/*.sql`, put `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel env (never in chat/code).
+1. **Ask Touseef:** restore PR #5 (Supabase store) and PR #6 (top 20 destination copy) without the PR #4 hero?
+2. **Supabase:** a project `esimmom` (eu-west-2) was set up on 2026-12-11 for PR #5, but it was not visible to the connected Supabase account on 2026-12-23. Confirm which account owns it. Orders must not go live on the JSON store.
 3. **Hosting:** preview is live on Hostinger (see `CLAUDE.md` > Stack and Gotchas for how to redeploy). Still to set: `ADMIN_EMAILS`, Supabase, Stripe test keys, Resend key.
 4. **Stripe test mode:** create webhook endpoint `<site>/api/stripe/webhook` for `checkout.session.completed` (+ `async_payment_succeeded`); test a payment with card 4242 4242 4242 4242.
 5. **Resend:** verify the sending domain once the domain is bought (domain purchase needs Touseef's OK).

@@ -40,7 +40,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 
 ## Stack & tools
 - **Next.js 16** (App Router, TypeScript, Turbopack, **Cache Components on**), Tailwind CSS v4.
-- Hosting: **Hostinger** Node.js (Touseef chose 2026-12-11; Vercel team is blocked for fair-use limits). Preview: https://immense-silver-bear-93.hostingersite.com (temporary free subdomain, account `u929865434`, `SITE_NOINDEX=1`).
+- Hosting: **Hostinger** Node.js (Touseef chose 2026-12-11; Vercel team is blocked for fair-use limits). Preview: https://liquid-lightseagreen-porcupine-44.hostingersite.com (temporary free subdomain, `SITE_NOINDEX=1`). The older preview `immense-silver-bear-93` is retired (502, checked 2026-12-23).
 - **Supabase** Postgres for production data (service-role key, server only). Local dev falls back to a JSON file in `.data/`.
 - Own auth: email + password (scrypt) with an HMAC-signed session cookie (`esm_session`). Not Supabase Auth (keeps one code path for local + prod).
 - **Stripe Checkout** (test mode) + webhook. Without `STRIPE_SECRET_KEY` a mock payment page is used.
@@ -83,9 +83,16 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - 2026-12-11: every integration has a no-key fallback (mock provider, mock payment, JSON DB, email outbox) so the full flow runs locally.
 
 ## Current status
-v1 merged to `main` (PR #1). Preview live on Hostinger (see Stack) with mock provider, mock payments and the local JSON store. Runs end to end with mock data:
+Checked 2026-12-23. `main` (`b737fc1`) is v1 plus the UI passes up to PR #3, and the Hostinger preview runs that same commit with mock provider and mock payments. Works end to end with mock data:
 search → destination page → plan → checkout → test payment → QR on screen + email (outbox) → My eSIMs → admin.
-~160 indexable pages (68 destination pages, ~80 guides, static pages). No real provider, Stripe, Supabase or Resend keys yet. Supabase: Touseef is creating a new free org for eSIM Mom (old org 'Realxxx' is at the 2-project free limit).
+160 URLs in the sitemap. No real provider, Stripe or Resend keys yet.
+
+**Reverted on 2026-12-14** (PRs #7 and #8, recoverable from git history):
+- PR #4: dotted-map hero. Touseef found the earlier hero cleaner; do not bring it back.
+- PR #5: Supabase through the `store` Edge Function (`src/lib/db/edge.ts`).
+- PR #6: hand-written copy for the top 20 destinations and 6 more guides (182 pages).
+
+So the preview currently uses the local JSON store, although `SUPABASE_URL` and `SUPABASE_STORE_SECRET` are still set on Hostinger. Whether PRs #5 and #6 should come back is Touseef's decision.
 
 ## Next steps
 1. Follow `HANDOFF.md`.
@@ -104,6 +111,7 @@ search → destination page → plan → checkout → test payment → QR on scr
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
+- 2026-12-23: status audit: preview URL corrected, reverts of PRs #4, #5 and #6 recorded, live pages and a local test purchase checked.
 - 2026-12-11: made the site feel alive (yesim.app): living hero backdrop, destinations marquee, promo carousel, animated phone screens, hover lifts, support bubble.
 - 2026-12-11: layout rework after Touseef's feedback (too many images): yesim.app-style panels, tabs, flag rows, feature grid, phone-screen steps, plan picker; photos cut to two per page at most.
 - 2026-12-11: UI upgrade: Unsplash photography, new type, photo tiles, boarding-pass hero, scroll reveal, view transitions, skeletons.
