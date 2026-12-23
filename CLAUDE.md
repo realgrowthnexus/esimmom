@@ -53,10 +53,11 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - `src/lib/catalog/destinations.ts` — **all countries + regions** (slug, ISO, networks, price level). Add a destination here and its page, guide, sitemap entry and mock plans appear.
 - `src/lib/catalog/photos.ts` — Unsplash stock photos per destination + section photos (hotlinked from images.unsplash.com, credited with `PhotoCredit`). Used sparingly: one photo on the home page ("What is an eSIM?") and one contained photo per destination page (desktop only, skipped when none).
 - `src/lib/catalog/content.ts` — template copy: destination intro/FAQ, guides (general + "best eSIM for X" + "Does my UK phone work in X").
+- `src/lib/catalog/editorial.ts` — hand-written copy for the top 20 destinations (lead, tips, FAQs). Needs a human review before launch.
 - `src/lib/providers/` — `types.ts` (`EsimProvider` interface), `mock.ts`, `esimaccess.ts` (unverified), `esimhub.ts` (stub), `index.ts` (registry; `ESIM_PROVIDER` picks the catalogue).
 - `src/lib/pricing.ts` — wholesale USD → retail GBP (`PRICING_*` env), `getRetailPlans` cached 1h with `"use cache"`.
 - `src/lib/orders.ts` — checkout start, `markPaidAndFulfil` (idempotent), email.
-- `src/lib/db/` — `Store` interface, `local.ts` (JSON), `supabase.ts`; schema in `supabase/migrations/`.
+- `src/lib/db/` — `Store` interface, `local.ts` (JSON), `edge.ts` (via the `store` Edge Function), `supabase.ts` (service-role key); schema in `supabase/migrations/`.
 - `src/lib/auth/` — password hashing, session cookie, `isAdmin` (`ADMIN_EMAILS`).
 - `src/app/` — routes: `/`, `/esim`, `/esim/[slug]`, `/guides`, `/guides/[slug]`, info + legal pages, `/checkout/[planId]`, `/checkout/mock/[orderId]`, `/checkout/success`, `/order/[id]?t=`, `/account` (+login/signup), `/admin`, `/api/stripe/webhook`, `sitemap.ts`, `robots.ts`.
 - `src/components/Photo.tsx` (client: fade-in + shimmer until loaded), `DestinationCard.tsx` (flag row: round flag, name, from-price), `DestinationTabs.tsx` (client tabs; all panels stay in the HTML for SEO), `PlanPicker.tsx` (client: select a plan, one Buy button), `PhoneMock.tsx` (illustrated phone screens for the steps), `Icon.tsx` (stroke icons), `HeroBackdrop.tsx`, `DestinationMarquee.tsx`, `PromoCarousel.tsx` (client), `SupportBubble.tsx`, `Skeletons.tsx` (loading placeholders, also used by `loading.tsx` files).
@@ -84,16 +85,14 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - 2026-12-23: keep the current live header/hero design (light mint/violet/peach backdrop, centred search). Touseef likes it; do not redesign it unless he asks.
 
 ## Current status
-Checked 2026-12-23. `main` (`b737fc1`) is v1 plus the UI passes up to PR #3, and the Hostinger preview runs that same commit with mock provider and mock payments. Works end to end with mock data:
+Runs end to end with mock data (mock provider, mock payments):
 search → destination page → plan → checkout → test payment → QR on screen + email (outbox) → My eSIMs → admin.
-160 URLs in the sitemap. No real provider, Stripe or Resend keys yet.
+No real provider, Stripe or Resend keys yet.
 
-**Reverted on 2026-12-14** (PRs #7 and #8, recoverable from git history):
-- PR #4: dotted-map hero. Touseef found the earlier hero cleaner; do not bring it back.
-- PR #5: Supabase through the `store` Edge Function (`src/lib/db/edge.ts`).
-- PR #6: hand-written copy for the top 20 destinations and 6 more guides (182 pages).
-
-So the preview currently uses the local JSON store, although `SUPABASE_URL` and `SUPABASE_STORE_SECRET` are still set on Hostinger. Whether PRs #5 and #6 should come back is Touseef's decision.
+- **2026-12-14:** PRs #4, #5 and #6 were reverted (PRs #7, #8). **2026-12-23:** Touseef asked for #5 (Supabase store) and #6 (top 20 destination copy, 6 guides) back; both are restored in PR #9. PR #4 (dotted-map hero) stays reverted: do not bring it back.
+- **Deployed preview:** still commit `b737fc1` from 2026-12-14 (JSON store, no editorial copy) until Touseef approves a redeploy.
+- **Supabase:** project `esimmom` (London, eu-west-2, free plan) was created 2026-12-11 with the migrations applied (RLS on, no policies: server-only by design). The app reaches it through the Edge Function `store` (`supabase/functions/store`, `src/lib/db/edge.ts`) using `SUPABASE_URL` + `SUPABASE_STORE_SECRET`; the secret's SHA-256 is in `app_config.store_secret_sha256`. If `SUPABASE_SERVICE_ROLE_KEY` is set, the app uses Supabase directly instead (`supabase.ts`).
+- **Before redeploying:** the project was not visible to the connected Supabase account on 2026-12-23. Confirm that it exists and is not paused; those two variables are already set on Hostinger, so checkout and login would fail if the function is unreachable.
 
 ## Next steps
 1. Follow `HANDOFF.md`.
@@ -112,6 +111,7 @@ So the preview currently uses the local JSON store, although `SUPABASE_URL` and 
 - On Hostinger the local JSON store works, but each deploy runs from a new version folder, so preview test orders/accounts in `.data/` are likely lost on redeploy. Fine for preview only; use Supabase before real orders.
 
 ## Session log
+- 2026-12-23: restored the Supabase store (PR #5) and the top 20 destination copy (PR #6), keeping the current hero.
 - 2026-12-23: status audit: preview URL corrected, reverts of PRs #4, #5 and #6 recorded, live pages and a local test purchase checked.
 - 2026-12-11: made the site feel alive (yesim.app): living hero backdrop, destinations marquee, promo carousel, animated phone screens, hover lifts, support bubble.
 - 2026-12-11: layout rework after Touseef's feedback (too many images): yesim.app-style panels, tabs, flag rows, feature grid, phone-screen steps, plan picker; photos cut to two per page at most.
