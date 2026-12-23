@@ -81,6 +81,7 @@ Later phases (not now): sell hotels and holiday packages on the same site; show 
 - 2026-12-11: colour theme C · Plum + Mint (Touseef chose).
 - 2026-12-11: own email/password auth instead of Supabase Auth; guest checkout allowed, orders linked to accounts by email.
 - 2026-12-11: every integration has a no-key fallback (mock provider, mock payment, JSON DB, email outbox) so the full flow runs locally.
+- 2026-12-23: keep the current live header/hero design (light mint/violet/peach backdrop, centred search). Touseef likes it; do not redesign it unless he asks.
 
 ## Current status
 Checked 2026-12-23. `main` (`b737fc1`) is v1 plus the UI passes up to PR #3, and the Hostinger preview runs that same commit with mock provider and mock payments. Works end to end with mock data:
